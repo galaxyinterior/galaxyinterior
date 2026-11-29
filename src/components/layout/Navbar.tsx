@@ -3,73 +3,46 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState, useEffect } from 'react';
-import { Phone, ChevronDown, Menu, X, User, LayoutGrid, ArrowUpRight } from 'lucide-react';
+import { ChevronDown, Menu, X, User } from 'lucide-react';
 import Image from 'next/image';
 import { Logo } from '@/components/ui/Logo';
 import { useAuth } from '@/contexts/AuthContext';
 
-const OPERATIONAL_CITIES = [
-  'GODDA', 'RANCHI', 'BHAGALPUR', 'BANKA', 'DEOGHAR', 
-  'HAZARIBAGH', 'DUMKA', 'KISHANGANJ', 'PURNEA', 'KOLKATA', 'PATNA'
-];
-
 const SERVICE_ITEMS = [
   { 
-    title: "Design Facilities", 
-    link: "/services/design-facilities", 
-    desc: "Architecture, 2D Plans & 3D Walkthroughs", 
-    img: "/services/service_design_1787300013035.jpg" 
-  },
-  { 
-    title: "Construction Project", 
-    link: "/services/construction-project", 
-    desc: "Turnkey Civil & Structural Engineering", 
-    img: "/services/service_construction_1787300029220.jpg" 
-  },
-  { 
-    title: "Interior Project", 
+    title: "Interior Design", 
     link: "/services/interior-project", 
-    desc: "Bespoke Residences & Modular Luxury", 
     img: "/services/service_interior_1787300041689.jpg" 
   },
   { 
-    title: "Turnkey Project", 
-    link: "/services/turnkey-project", 
-    desc: "Concept to Handover Full Ownership", 
-    img: "/services/service_turnkey_1787300070398.jpg" 
+    title: "Construction", 
+    link: "/services/construction-project", 
+    img: "/services/service_construction_1787300029220.jpg" 
   },
   { 
-    title: "Renovation Project", 
-    link: "/services/renovation-project", 
-    desc: "Complete Modernization & Redesign", 
-    img: "/services/service_renovation_1787300085173.jpg" 
-  }
-];
-
-const PRICING_ITEMS = [
-  { 
-    title: "Turnkey Packages", 
-    link: "/pricing/packages", 
-    desc: "Transparent, itemised BOQ specifications", 
-    img: "/services/service_turnkey_1787300070398.jpg" 
-  },
-  { 
-    title: "Cost Calculator", 
-    link: "/pricing/calculator", 
-    desc: "Instant area-based cost estimation", 
+    title: "Architectural Design", 
+    link: "/services/design-facilities", 
     img: "/services/service_design_1787300013035.jpg" 
   },
   { 
-    title: "Supervision Packages", 
-    link: "/pricing/supervision", 
-    desc: "On-site quality audit & Vastu planning", 
-    img: "/services/service_construction_1787300029220.jpg" 
+    title: "Turnkey Projects", 
+    link: "/services/turnkey-project", 
+    img: "/services/service_turnkey_1787300070398.jpg" 
+  },
+  { 
+    title: "Renovation", 
+    link: "/services/renovation-project", 
+    img: "/services/service_renovation_1787300085173.jpg" 
   }
 ];
 
 export function Navbar() {
   const pathname = usePathname();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
+  const [projectsOpen, setProjectsOpen] = useState(false);
+  const [mobileProjectsOpen, setMobileProjectsOpen] = useState(false);
+  const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { user } = useAuth();
 
@@ -87,446 +60,401 @@ export function Navbar() {
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 w-full z-50 transition-all duration-300">
-      {/* Top Location & Direct Contact Bar */}
-      <div className="bg-[#070e1b] border-b border-white/[0.06] text-white/70 text-[10px] tracking-[0.2em] uppercase py-1.5 hidden lg:block transition-all duration-300">
-        <div className="w-full px-6 md:px-10 flex justify-between items-center">
-          <div className="flex items-center space-x-2.5 overflow-hidden text-white/60">
-            <span className="text-brand-gold font-semibold tracking-widest text-[9px] mr-1">OFFICES & SITES:</span>
-            {OPERATIONAL_CITIES.map((city, idx) => (
-              <span key={city} className="flex items-center space-x-2">
-                <span className="hover:text-white transition-colors">{city}</span>
-                {idx < OPERATIONAL_CITIES.length - 1 && (
-                  <span className="text-white/20 text-[8px]">•</span>
-                )}
-              </span>
-            ))}
-          </div>
-
-          <div className="flex items-center space-x-4 shrink-0">
-            <span className="text-white/40 text-[9px] hidden xl:inline">JHARKHAND • BIHAR • WEST BENGAL</span>
-            <a 
-              href="tel:+919631980881" 
-              className="flex items-center text-brand-gold hover:text-white transition-colors font-bold tracking-wider"
-              aria-label="Call Main Helpline +91 96319 80881"
-            >
-              <Phone size={11} className="mr-1.5" />
-              +91 96319 80881 <span className="text-[9px] text-white/50 ml-1 font-normal">(Main)</span>
-            </a>
-            <span className="text-white/20 text-[9px]">•</span>
-            <a 
-              href="tel:+919122795726" 
-              className="flex items-center text-white/80 hover:text-brand-gold transition-colors font-semibold tracking-wider text-[10px]"
-              aria-label="Call Secondary Helpline +91 91227 95726"
-            >
-              +91 91227 95726
-            </a>
-          </div>
-        </div>
-      </div>
-
-      {/* Main Studio Navigation */}
-      <div className={`transition-all duration-300 ${
+    <header 
+      className={`fixed top-0 left-0 right-0 w-full z-50 transition-all duration-300 ${
         scrolled 
-          ? 'bg-[#091122]/95 backdrop-blur-2xl shadow-[0_10px_30px_rgba(0,0,0,0.35)] border-b border-white/[0.08]' 
-          : 'bg-[#0b162c]/90 backdrop-blur-xl border-b border-white/[0.08]'
-      }`}>
-        <div className="w-full pl-4 md:pl-8 pr-4 md:pr-8 h-[68px] md:h-[76px] flex items-center justify-between">
-          
-          {/* Logo Flush to Left */}
-          <Link href="/" className="flex items-center group cursor-target" data-cursor-tooltip="nav-home">
-            <Logo className="scale-90 md:scale-100 origin-left transition-transform duration-300 group-hover:opacity-95" />
+          ? 'bg-[#0b162c]/95 backdrop-blur-md border-b border-white/10 shadow-lg py-3.5 text-white' 
+          : 'bg-[#0b162c]/90 backdrop-blur-sm border-b border-white/10 py-4 md:py-5 text-white'
+      }`}
+    >
+      <div className="max-w-[1400px] mx-auto px-6 md:px-10 flex items-center justify-between">
+        {/* Brand Logo */}
+        <Link href="/" className="inline-block transition-opacity hover:opacity-90">
+          <Logo className="h-9 md:h-10 w-auto" />
+        </Link>
+
+        {/* Desktop Primary Navigation */}
+        <nav className="hidden lg:flex items-center space-x-9 text-sm font-medium tracking-normal text-white/90">
+          {/* Projects with Hover Sub-Nested Dropdown */}
+          <div 
+            className="relative"
+            onMouseEnter={() => setProjectsOpen(true)}
+            onMouseLeave={() => setProjectsOpen(false)}
+          >
+            <Link 
+              href="/projects" 
+              className={`flex items-center space-x-1.5 py-2 transition-colors ${
+                isLinkActive('/projects') ? 'text-[#f1b821] font-semibold' : 'hover:text-[#f1b821]'
+              }`}
+            >
+              <span>Projects</span>
+              <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${projectsOpen ? 'rotate-180 text-[#f1b821]' : 'text-white/60'}`} />
+            </Link>
+
+            {/* Nested Mega Menu for Projects */}
+            {projectsOpen && (
+              <div className="absolute top-full -left-6 w-[560px] bg-[#0b162c] border border-white/15 shadow-2xl p-5 transition-all text-white">
+                <div className="grid grid-cols-2 gap-6">
+                  {/* Option 1: Interior */}
+                  <div className="space-y-3">
+                    <Link
+                      href="/projects?type=interior"
+                      onClick={() => setProjectsOpen(false)}
+                      className="group block pb-2 border-b border-white/10"
+                    >
+                      <div className="relative aspect-[16/9] w-full overflow-hidden bg-white/5 mb-2.5 border border-white/10">
+                        <Image
+                          src="/services/service_interior_1787300041689.jpg"
+                          alt="Interior Projects"
+                          fill
+                          sizes="260px"
+                          className="object-cover group-hover:scale-105 transition-transform duration-300"
+                        />
+                      </div>
+                      <span className="font-editorial text-lg text-white group-hover:text-[#f1b821] transition-colors font-medium">
+                        Interior
+                      </span>
+                    </Link>
+
+                    {/* Sub-nested links */}
+                    <div className="flex flex-col space-y-1.5 pl-1">
+                      <Link
+                        href="/projects?type=interior&scope=residential"
+                        onClick={() => setProjectsOpen(false)}
+                        className="text-xs text-white/70 hover:text-[#f1b821] hover:translate-x-1 transition-all py-1"
+                      >
+                        • Residential Interior
+                      </Link>
+                      <Link
+                        href="/projects?type=interior&scope=commercial"
+                        onClick={() => setProjectsOpen(false)}
+                        className="text-xs text-white/70 hover:text-[#f1b821] hover:translate-x-1 transition-all py-1"
+                      >
+                        • Commercial Interior
+                      </Link>
+                    </div>
+                  </div>
+
+                  {/* Option 2: Construction */}
+                  <div className="space-y-3">
+                    <Link
+                      href="/projects?type=construction"
+                      onClick={() => setProjectsOpen(false)}
+                      className="group block pb-2 border-b border-white/10"
+                    >
+                      <div className="relative aspect-[16/9] w-full overflow-hidden bg-white/5 mb-2.5 border border-white/10">
+                        <Image
+                          src="/services/service_construction_1787300029220.jpg"
+                          alt="Construction Projects"
+                          fill
+                          sizes="260px"
+                          className="object-cover group-hover:scale-105 transition-transform duration-300"
+                        />
+                      </div>
+                      <span className="font-editorial text-lg text-white group-hover:text-[#f1b821] transition-colors font-medium">
+                        Construction
+                      </span>
+                    </Link>
+
+                    {/* Sub-nested links */}
+                    <div className="flex flex-col space-y-1.5 pl-1">
+                      <Link
+                        href="/projects?type=construction&scope=residential"
+                        onClick={() => setProjectsOpen(false)}
+                        className="text-xs text-white/70 hover:text-[#f1b821] hover:translate-x-1 transition-all py-1"
+                      >
+                        • Residential Civil Build
+                      </Link>
+                      <Link
+                        href="/projects?type=construction&scope=commercial"
+                        onClick={() => setProjectsOpen(false)}
+                        className="text-xs text-white/70 hover:text-[#f1b821] hover:translate-x-1 transition-all py-1"
+                      >
+                        • Commercial Civil Build
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Footer link to all */}
+                <div className="mt-4 pt-3 border-t border-white/10 flex items-center justify-between">
+                  <span className="text-[11px] text-white/50 font-mono uppercase tracking-wider">
+                    Full Portfolio Catalog
+                  </span>
+                  <Link
+                    href="/projects"
+                    onClick={() => setProjectsOpen(false)}
+                    className="text-xs uppercase tracking-widest text-[#f1b821] hover:text-white font-semibold transition-colors"
+                  >
+                    View All Projects →
+                  </Link>
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* Services with Visual Dropdown */}
+          <div 
+            className="relative"
+            onMouseEnter={() => setServicesOpen(true)}
+            onMouseLeave={() => setServicesOpen(false)}
+          >
+            <button 
+              className={`flex items-center space-x-1.5 py-2 transition-colors ${
+                isLinkActive('/services') ? 'text-[#f1b821] font-semibold' : 'hover:text-[#f1b821]'
+              }`}
+            >
+              <span>Services</span>
+              <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${servicesOpen ? 'rotate-180 text-[#f1b821]' : 'text-white/60'}`} />
+            </button>
+
+            {/* Visual Thumbnail Menu */}
+            {servicesOpen && (
+              <div className="absolute top-full -left-6 w-[560px] bg-[#0b162c] border border-white/15 shadow-2xl p-4 grid grid-cols-2 gap-3 transition-all text-white">
+                {SERVICE_ITEMS.map((item) => (
+                  <Link
+                    key={item.link}
+                    href={item.link}
+                    onClick={() => setServicesOpen(false)}
+                    className="flex items-center space-x-3.5 p-2.5 hover:bg-white/5 transition-colors group"
+                  >
+                    <div className="relative w-16 h-12 bg-white/5 overflow-hidden shrink-0 border border-white/10">
+                      <Image
+                        src={item.img}
+                        alt={item.title}
+                        fill
+                        sizes="64px"
+                        className="object-cover group-hover:scale-105 transition-transform duration-300"
+                      />
+                    </div>
+                    <div>
+                      <span className="block text-sm font-medium text-white group-hover:text-[#f1b821] transition-colors">
+                        {item.title}
+                      </span>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <Link 
+            href="/furniture" 
+            className={`transition-colors ${isLinkActive('/furniture') ? 'text-[#f1b821] font-semibold' : 'hover:text-[#f1b821]'}`}
+          >
+            Shop
           </Link>
 
-          {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center space-x-1 xl:space-x-2 text-[11px] font-bold tracking-[0.18em] uppercase h-full text-white/90">
-            <Link 
-              data-cursor-tooltip="nav-home" 
-              href="/" 
-              className={`px-3.5 py-2 rounded-full transition-all cursor-target flex items-center ${
-                isLinkActive('/') 
-                  ? 'text-brand-gold bg-brand-gold/10 font-black' 
-                  : 'hover:text-brand-gold hover:bg-white/[0.04]'
-              }`}
-            >
-              HOME
-            </Link>
-            
-            {/* Mega Menu: SERVICES */}
-            <div className="relative group h-full flex items-center">
-              <Link 
-                data-cursor-tooltip="nav-services" 
-                href="/services" 
-                className={`px-3.5 py-2 rounded-full transition-all cursor-target flex items-center ${
-                  isLinkActive('/services') 
-                    ? 'text-brand-gold bg-brand-gold/10 font-black' 
-                    : 'hover:text-brand-gold hover:bg-white/[0.04]'
-                }`}
-              >
-                SERVICES 
-                <ChevronDown size={13} className="ml-1 opacity-70 group-hover:rotate-180 transition-transform duration-300" />
-              </Link>
-              
-              {/* Dropdown Container */}
-              <div className="absolute top-[100%] left-1/2 -translate-x-1/2 w-max max-w-[90vw] opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 pt-2 z-50">
-                <div className="bg-[#0d172b]/95 backdrop-blur-2xl p-5 rounded-2xl shadow-[0_25px_60px_rgba(0,0,0,0.5)] border border-white/[0.12] grid grid-cols-5 gap-3.5 relative overflow-hidden">
-                  <div className="absolute -top-12 -right-12 w-48 h-48 bg-brand-gold/10 rounded-full blur-3xl pointer-events-none"></div>
+          <Link 
+            href="/gallery" 
+            className={`transition-colors ${isLinkActive('/gallery') ? 'text-[#f1b821] font-semibold' : 'hover:text-[#f1b821]'}`}
+          >
+            Design Ideas
+          </Link>
 
-                  {SERVICE_ITEMS.map((service, index) => (
-                    <Link 
-                      key={index} 
-                      data-cursor-tooltip={`services-${service.title.replace(/\s+/g, '-').toLowerCase()}`} 
-                      href={service.link} 
-                      className="block w-44 group/card relative z-10 cursor-target rounded-xl overflow-hidden border border-white/[0.08] hover:border-brand-gold/60 transition-all duration-300 hover:-translate-y-1 bg-[#131f38]"
-                    >
-                      <div className="h-28 w-full overflow-hidden relative bg-black/40">
-                        <Image 
-                          src={service.img} 
-                          alt={service.title} 
-                          fill 
-                          className="object-cover opacity-75 group-hover/card:opacity-100 group-hover/card:scale-105 transition-all duration-500" 
-                          sizes="180px"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-[#131f38] via-transparent to-transparent"></div>
-                      </div>
-                      <div className="p-3">
-                        <div className="flex items-center justify-between">
-                          <span className="text-[11px] font-black text-white group-hover/card:text-brand-gold transition-colors leading-tight">
-                            {service.title}
-                          </span>
-                          <ArrowUpRight size={12} className="text-white/40 group-hover/card:text-brand-gold transition-colors" />
-                        </div>
-                        <p className="text-[9.5px] text-white/60 tracking-normal normal-case mt-1 font-normal line-clamp-1">
-                          {service.desc}
-                        </p>
-                      </div>
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            </div>
+          <Link 
+            href="/pricing" 
+            className={`transition-colors ${isLinkActive('/pricing') ? 'text-[#f1b821] font-semibold' : 'hover:text-[#f1b821]'}`}
+          >
+            Pricing
+          </Link>
+        </nav>
 
-            <Link 
-              data-cursor-tooltip="nav-projects" 
-              href="/projects" 
-              className={`px-3.5 py-2 rounded-full transition-all cursor-target flex items-center ${
-                isLinkActive('/projects') 
-                  ? 'text-brand-gold bg-brand-gold/10 font-black' 
-                  : 'hover:text-brand-gold hover:bg-white/[0.04]'
-              }`}
-            >
-              PROJECTS
-            </Link>
+        {/* Desktop Actions */}
+        <div className="hidden lg:flex items-center space-x-5">
+          <Link
+            href="/#inquire"
+            className="px-5 py-2.5 text-xs uppercase tracking-wider font-bold text-[#0b162c] bg-[#f1b821] hover:bg-[#fcd34d] transition-colors shadow-sm"
+          >
+            Get a Quote
+          </Link>
 
-            <Link 
-              data-cursor-tooltip="nav-gallery" 
-              href="/gallery" 
-              className={`px-3.5 py-2 rounded-full transition-all cursor-target flex items-center ${
-                isLinkActive('/gallery') 
-                  ? 'text-brand-gold bg-brand-gold/10 font-black' 
-                  : 'hover:text-brand-gold hover:bg-white/[0.04]'
-              }`}
-            >
-              GALLERY
-            </Link>
+          <Link
+            href={user ? "/dashboard" : "/login"}
+            className="w-10 h-10 border border-white/20 flex items-center justify-center text-white hover:border-[#f1b821] hover:text-[#f1b821] transition-colors"
+            title={user ? "Dashboard" : "Client Portal"}
+          >
+            <User className="w-4 h-4" />
+          </Link>
+        </div>
 
-            {/* Mega Menu: PRICING */}
-            <div className="relative group h-full flex items-center">
-              <Link 
-                data-cursor-tooltip="nav-pricing" 
-                href="/pricing" 
-                className={`px-3.5 py-2 rounded-full transition-all cursor-target flex items-center ${
-                  isLinkActive('/pricing') 
-                    ? 'text-brand-gold bg-brand-gold/10 font-black' 
-                    : 'hover:text-brand-gold hover:bg-white/[0.04]'
-                }`}
-              >
-                PRICING 
-                <ChevronDown size={13} className="ml-1 opacity-70 group-hover:rotate-180 transition-transform duration-300" />
-              </Link>
-              
-              {/* Pricing Dropdown */}
-              <div className="absolute top-[100%] left-1/2 -translate-x-1/2 w-max opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 pt-2 z-50">
-                <div className="bg-[#0d172b]/95 backdrop-blur-2xl p-5 rounded-2xl shadow-[0_25px_60px_rgba(0,0,0,0.5)] border border-white/[0.12] grid grid-cols-3 gap-3.5 relative overflow-hidden">
-                  <div className="absolute -top-12 -right-12 w-48 h-48 bg-brand-gold/10 rounded-full blur-3xl pointer-events-none"></div>
+        {/* Mobile Hamburger Button */}
+        <div className="flex items-center space-x-3 lg:hidden">
+          <Link
+            href={user ? "/dashboard" : "/login"}
+            className="w-9 h-9 border border-white/20 flex items-center justify-center text-white"
+          >
+            <User className="w-4 h-4" />
+          </Link>
 
-                  {PRICING_ITEMS.map((item, index) => (
-                    <Link 
-                      key={index} 
-                      data-cursor-tooltip={`pricing-${item.title.replace(/\s+/g, '-').toLowerCase()}`} 
-                      href={item.link} 
-                      className="block w-48 group/card relative z-10 cursor-target rounded-xl overflow-hidden border border-white/[0.08] hover:border-brand-gold/60 transition-all duration-300 hover:-translate-y-1 bg-[#131f38]"
-                    >
-                      <div className="h-28 w-full overflow-hidden relative bg-black/40">
-                        <Image 
-                          src={item.img} 
-                          alt={item.title} 
-                          fill 
-                          className="object-cover opacity-75 group-hover/card:opacity-100 group-hover/card:scale-105 transition-all duration-500" 
-                          sizes="200px"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-[#131f38] via-transparent to-transparent"></div>
-                      </div>
-                      <div className="p-3">
-                        <div className="flex items-center justify-between">
-                          <span className="text-[11px] font-black text-white group-hover/card:text-brand-gold transition-colors leading-tight">
-                            {item.title}
-                          </span>
-                          <ArrowUpRight size={12} className="text-white/40 group-hover/card:text-brand-gold transition-colors" />
-                        </div>
-                        <p className="text-[9.5px] text-white/60 tracking-normal normal-case mt-1 font-normal line-clamp-1">
-                          {item.desc}
-                        </p>
-                      </div>
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            <Link 
-              data-cursor-tooltip="nav-about" 
-              href="/about" 
-              className={`px-3.5 py-2 rounded-full transition-all cursor-target flex items-center ${
-                isLinkActive('/about') 
-                  ? 'text-brand-gold bg-brand-gold/10 font-black' 
-                  : 'hover:text-brand-gold hover:bg-white/[0.04]'
-              }`}
-            >
-              ABOUT
-            </Link>
-
-            <Link 
-              data-cursor-tooltip="nav-contact" 
-              href="/contact" 
-              className={`px-3.5 py-2 rounded-full transition-all cursor-target flex items-center ${
-                isLinkActive('/contact') 
-                  ? 'text-brand-gold bg-brand-gold/10 font-black' 
-                  : 'hover:text-brand-gold hover:bg-white/[0.04]'
-              }`}
-            >
-              CONTACT
-            </Link>
-          </nav>
-
-          {/* Right Action & Portal Access */}
-          <div className="hidden lg:flex items-center space-x-3">
-            {user ? (
-              <Link 
-                data-cursor-tooltip="nav-dashboard" 
-                href="/dashboard" 
-                className="bg-brand-gold/15 hover:bg-brand-gold/25 text-brand-gold border border-brand-gold/40 px-4 py-2 rounded-full text-[10px] font-black tracking-[0.2em] uppercase flex items-center transition-all cursor-target"
-              >
-                <LayoutGrid size={13} className="mr-1.5" />
-                PORTAL
-              </Link>
-            ) : (
-              <Link 
-                data-cursor-tooltip="nav-login" 
-                href="/login" 
-                className="text-white/80 hover:text-white hover:bg-white/[0.06] border border-white/[0.12] px-4 py-2 rounded-full text-[10px] font-bold tracking-[0.2em] uppercase flex items-center transition-all cursor-target"
-              >
-                <User size={13} className="mr-1.5 text-brand-gold" />
-                LOGIN
-              </Link>
-            )}
-
-            <Link 
-              data-cursor-tooltip="nav-consult" 
-              href="/contact" 
-              className="bg-brand-gold hover:bg-brand-gold-light text-[#0b162c] px-5 py-2 rounded-full text-[10.5px] font-black tracking-[0.18em] uppercase transition-all shadow-[0_0_20px_rgba(201,154,44,0.3)] hover:scale-[1.02] cursor-target flex items-center"
-            >
-              START PROJECT
-            </Link>
-          </div>
-          
-          {/* Mobile Hamburger Toggle */}
-          <div className="lg:hidden flex items-center space-x-2">
-            <a 
-              href="tel:+919631980881" 
-              className="p-2 rounded-full bg-brand-gold/15 text-brand-gold border border-brand-gold/30"
-              aria-label="Call directly"
-            >
-              <Phone size={16} />
-            </a>
-
-            <button 
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)} 
-              className="text-white hover:text-brand-gold p-2 transition-colors rounded-lg focus:outline-none"
-              aria-label="Toggle Navigation Menu"
-            >
-              {isMobileMenuOpen ? <X size={26} /> : <Menu size={26} />}
-            </button>
-          </div>
+          <button
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            className="w-10 h-10 border border-white/20 flex items-center justify-center text-white"
+            aria-label="Toggle menu"
+          >
+            {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
         </div>
       </div>
 
       {/* Mobile Drawer Menu */}
       {isMobileMenuOpen && (
-        <div className="lg:hidden bg-[#0a1222] border-t border-white/[0.08] text-white shadow-2xl max-h-[85vh] overflow-y-auto">
-          <div className="p-6 space-y-6 text-xs font-bold tracking-[0.18em] uppercase">
-            
-            <div className="flex flex-col space-y-3">
-              <Link 
-                href="/" 
-                onClick={() => setIsMobileMenuOpen(false)} 
-                className={`py-2 px-3 rounded-lg flex items-center justify-between ${
-                  pathname === '/' ? 'text-brand-gold bg-brand-gold/10' : 'text-white'
-                }`}
-              >
-                HOME
-              </Link>
-
-              {/* Mobile Services Accordion */}
-              <div className="bg-white/[0.03] rounded-xl p-3 border border-white/[0.06]">
-                <div className="text-brand-gold text-[10px] tracking-[0.25em] font-black mb-2.5">
-                  OUR SERVICES
-                </div>
-                <div className="space-y-2 pl-2 border-l border-brand-gold/30">
-                  {SERVICE_ITEMS.map((service, index) => (
-                    <Link 
-                      key={index} 
-                      href={service.link} 
-                      onClick={() => setIsMobileMenuOpen(false)} 
-                      className={`block py-1 text-[11px] font-medium tracking-wider ${
-                        pathname.includes(service.link) ? 'text-brand-gold font-bold' : 'text-white/80'
-                      }`}
+        <div className="lg:hidden bg-[#0b162c] border-b border-white/10 px-6 py-6 space-y-5 max-h-[85vh] overflow-y-auto text-white">
+          {/* Projects Expandable Group */}
+          <div className="space-y-2 pb-4 border-b border-white/10">
+            <button
+              onClick={() => setMobileProjectsOpen(!mobileProjectsOpen)}
+              className="w-full flex items-center justify-between text-left text-sm font-semibold text-white py-1"
+            >
+              <span>Projects</span>
+              <ChevronDown className={`w-4 h-4 text-[#f1b821] transition-transform ${mobileProjectsOpen ? 'rotate-180' : ''}`} />
+            </button>
+            {mobileProjectsOpen && (
+              <div className="pl-2 pt-2 space-y-4">
+                <div className="space-y-1.5">
+                  <Link
+                    href="/projects?type=interior"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="block font-medium text-xs text-[#f1b821] uppercase tracking-wider"
+                  >
+                    Interior
+                  </Link>
+                  <div className="pl-2 space-y-1 text-xs text-white/70">
+                    <Link
+                      href="/projects?type=interior&scope=residential"
+                      onClick={() => setIsMobileMenuOpen(false)}
+                      className="block py-0.5 hover:text-white"
                     >
-                      {service.title}
+                      • Residential
                     </Link>
-                  ))}
-                </div>
-              </div>
-
-              <Link 
-                href="/projects" 
-                onClick={() => setIsMobileMenuOpen(false)} 
-                className={`py-2 px-3 rounded-lg flex items-center justify-between ${
-                  pathname === '/projects' ? 'text-brand-gold bg-brand-gold/10' : 'text-white'
-                }`}
-              >
-                PROJECTS
-              </Link>
-
-              <Link 
-                href="/gallery" 
-                onClick={() => setIsMobileMenuOpen(false)} 
-                className={`py-2 px-3 rounded-lg flex items-center justify-between ${
-                  pathname === '/gallery' ? 'text-brand-gold bg-brand-gold/10' : 'text-white'
-                }`}
-              >
-                GALLERY
-              </Link>
-
-              <Link 
-                href="/furniture" 
-                onClick={() => setIsMobileMenuOpen(false)} 
-                className={`py-2 px-3 rounded-lg flex items-center justify-between ${
-                  pathname === '/furniture' ? 'text-brand-gold bg-brand-gold/10' : 'text-white'
-                }`}
-              >
-                FURNITURE
-              </Link>
-
-              {/* Mobile Pricing Accordion */}
-              <div className="bg-white/[0.03] rounded-xl p-3 border border-white/[0.06]">
-                <div className="text-brand-gold text-[10px] tracking-[0.25em] font-black mb-2.5">
-                  PRICING & CALCULATOR
-                </div>
-                <div className="space-y-2 pl-2 border-l border-brand-gold/30">
-                  {PRICING_ITEMS.map((item, index) => (
-                    <Link 
-                      key={index} 
-                      href={item.link} 
-                      onClick={() => setIsMobileMenuOpen(false)} 
-                      className={`block py-1 text-[11px] font-medium tracking-wider ${
-                        pathname.includes(item.link) ? 'text-brand-gold font-bold' : 'text-white/80'
-                      }`}
+                    <Link
+                      href="/projects?type=interior&scope=commercial"
+                      onClick={() => setIsMobileMenuOpen(false)}
+                      className="block py-0.5 hover:text-white"
                     >
-                      {item.title}
+                      • Commercial
                     </Link>
-                  ))}
+                  </div>
                 </div>
-              </div>
 
-              <Link 
-                href="/reviews" 
-                onClick={() => setIsMobileMenuOpen(false)} 
-                className={`py-2 px-3 rounded-lg flex items-center justify-between ${
-                  pathname === '/reviews' ? 'text-brand-gold bg-brand-gold/10' : 'text-white'
-                }`}
-              >
-                REVIEWS & STORIES
-              </Link>
+                <div className="space-y-1.5">
+                  <Link
+                    href="/projects?type=construction"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="block font-medium text-xs text-[#f1b821] uppercase tracking-wider"
+                  >
+                    Construction
+                  </Link>
+                  <div className="pl-2 space-y-1 text-xs text-white/70">
+                    <Link
+                      href="/projects?type=construction&scope=residential"
+                      onClick={() => setIsMobileMenuOpen(false)}
+                      className="block py-0.5 hover:text-white"
+                    >
+                      • Residential
+                    </Link>
+                    <Link
+                      href="/projects?type=construction&scope=commercial"
+                      onClick={() => setIsMobileMenuOpen(false)}
+                      className="block py-0.5 hover:text-white"
+                    >
+                      • Commercial
+                    </Link>
+                  </div>
+                </div>
 
-              <Link 
-                href="/about" 
-                onClick={() => setIsMobileMenuOpen(false)} 
-                className={`py-2 px-3 rounded-lg flex items-center justify-between ${
-                  pathname === '/about' ? 'text-brand-gold bg-brand-gold/10' : 'text-white'
-                }`}
-              >
-                ABOUT US
-              </Link>
-
-              <Link 
-                href="/contact" 
-                onClick={() => setIsMobileMenuOpen(false)} 
-                className={`py-2 px-3 rounded-lg flex items-center justify-between ${
-                  pathname === '/contact' ? 'text-brand-gold bg-brand-gold/10' : 'text-white'
-                }`}
-              >
-                CONTACT
-              </Link>
-            </div>
-
-            {/* Quick Actions & Auth */}
-            <div className="pt-4 border-t border-white/[0.08] space-y-3">
-              <Link 
-                href="/contact" 
-                onClick={() => setIsMobileMenuOpen(false)} 
-                className="w-full bg-brand-gold text-[#0b162c] py-3 rounded-xl text-center font-black tracking-widest text-[11px] block shadow-lg"
-              >
-                START YOUR PROJECT
-              </Link>
-
-              {user ? (
-                <Link 
-                  href="/dashboard" 
-                  onClick={() => setIsMobileMenuOpen(false)} 
-                  className="w-full bg-white/[0.06] text-white border border-brand-gold/30 py-3 rounded-xl text-center font-bold tracking-widest text-[11px] flex items-center justify-center"
+                <Link
+                  href="/projects"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="block text-xs uppercase tracking-wider font-semibold text-[#f1b821] pt-1"
                 >
-                  <LayoutGrid size={14} className="mr-2 text-brand-gold" />
-                  CLIENT PORTAL
+                  View All Projects →
                 </Link>
-              ) : (
-                <Link 
-                  href="/login" 
-                  onClick={() => setIsMobileMenuOpen(false)} 
-                  className="w-full bg-white/[0.06] text-white border border-white/[0.1] py-3 rounded-xl text-center font-bold tracking-widest text-[11px] flex items-center justify-center"
-                >
-                  <User size={14} className="mr-2 text-brand-gold" />
-                  CLIENT LOGIN
-                </Link>
-              )}
-
-              <div className="flex flex-col items-center space-y-1 pt-1 border-t border-white/[0.06]">
-                <a 
-                  href="tel:+919631980881" 
-                  className="w-full text-brand-gold hover:text-white py-1 text-center text-[11px] font-bold tracking-widest flex items-center justify-center"
-                >
-                  <Phone size={12} className="mr-1.5" />
-                  +91 96319 80881 (Main)
-                </a>
-                <a 
-                  href="tel:+919122795726" 
-                  className="w-full text-white/80 hover:text-brand-gold py-1 text-center text-[10px] font-semibold tracking-widest flex items-center justify-center"
-                >
-                  +91 91227 95726 (Sales & Support)
-                </a>
               </div>
-            </div>
+            )}
+          </div>
 
+          {/* Services Group */}
+          <div className="space-y-3 pb-4 border-b border-white/10">
+            <button
+              onClick={() => setMobileServicesOpen(!mobileServicesOpen)}
+              className="w-full flex items-center justify-between text-left text-sm font-semibold text-white py-1"
+            >
+              <span>Services</span>
+              <ChevronDown className={`w-4 h-4 text-[#f1b821] transition-transform ${mobileServicesOpen ? 'rotate-180' : ''}`} />
+            </button>
+            {mobileServicesOpen && (
+              <div className="grid grid-cols-2 gap-2 pt-2">
+                {SERVICE_ITEMS.map((item) => (
+                  <Link
+                    key={item.link}
+                    href={item.link}
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="flex items-center space-x-2.5 p-2 bg-white/5 border border-white/10"
+                  >
+                    <div className="relative w-10 h-8 shrink-0 bg-white/5">
+                      <Image src={item.img} alt={item.title} fill sizes="40px" className="object-cover" />
+                    </div>
+                    <span className="text-xs font-medium text-white truncate">{item.title}</span>
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <div className="flex flex-col space-y-3 text-base font-medium text-white">
+            <Link 
+              href="/furniture" 
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="py-1 hover:text-[#f1b821]"
+            >
+              Shop
+            </Link>
+            <Link 
+              href="/gallery" 
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="py-1 hover:text-[#f1b821]"
+            >
+              Design Ideas
+            </Link>
+            <Link 
+              href="/pricing" 
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="py-1 hover:text-[#f1b821]"
+            >
+              Pricing
+            </Link>
+            <Link 
+              href="/about" 
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="py-1 hover:text-[#f1b821]"
+            >
+              About
+            </Link>
+            <Link 
+              href="/reviews" 
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="py-1 hover:text-[#f1b821]"
+            >
+              Reviews
+            </Link>
+            <Link 
+              href="/contact" 
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="py-1 hover:text-[#f1b821]"
+            >
+              Contact
+            </Link>
+          </div>
+
+          <div className="pt-2">
+            <Link
+              href="/#inquire"
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="block w-full py-3 text-center text-xs uppercase tracking-wider font-bold text-[#0b162c] bg-[#f1b821]"
+            >
+              Get a Quote
+            </Link>
           </div>
         </div>
       )}

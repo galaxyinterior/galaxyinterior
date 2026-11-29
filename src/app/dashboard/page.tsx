@@ -30,17 +30,18 @@ export default function DashboardPage() {
     <div className="max-w-7xl mx-auto px-4 py-8 space-y-12">
       
       {/* Welcome Section */}
-      <section className="bg-brand-navy rounded-3xl p-8 md:p-12 text-white relative overflow-hidden shadow-2xl">
+      <section className="bg-[#0b162c] p-8 md:p-10 text-white relative overflow-hidden border border-white/10">
         <div className="relative z-10">
-          <h1 className="text-4xl md:text-5xl font-bold mb-4">
-            Welcome back, <span className="text-brand-yellow">{profile?.name?.split(' ')[0] || 'Guest'}</span>
+          <span className="text-xs uppercase tracking-widest text-[#f1b821] font-semibold block mb-2">
+            Client Portal
+          </span>
+          <h1 className="text-3xl md:text-5xl font-editorial font-normal mb-2 text-white">
+            Welcome back, {profile?.name?.split(' ')[0] || 'Client'}
           </h1>
-          <p className="text-xl text-white/80 max-w-2xl">
-            Here's what's happening with your interior projects today.
+          <p className="text-xs text-white/70 max-w-xl">
+            Live architectural milestones and project documentation.
           </p>
         </div>
-        {/* Decorative background element */}
-        <div className="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 rounded-full bg-white/5 blur-3xl pointer-events-none"></div>
       </section>
 
       {/* Stats Grid */}

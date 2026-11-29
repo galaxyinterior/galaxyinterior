@@ -74,7 +74,7 @@ export function calculateEstimate(input: PricingEngineInput): QuoteCalculation {
   });
 
   // 5. Calculate Interim Subtotal (before percentages)
-  let currentSubtotal = baseCost + addonsCost;
+  const currentSubtotal = baseCost + addonsCost;
 
   // 6. Process Percentage Addons (e.g., Location Adjustment, Complexity Multiplier, Taxes)
   let taxesAndPercentageFees = 0;
@@ -140,5 +140,41 @@ export function calculateEstimate(input: PricingEngineInput): QuoteCalculation {
     discount: finalDiscount,
     finalTotal: Math.max(0, finalTotal), // Ensure we never go negative
     lineItems
+  };
+}
+
+/**
+ * Convenience helper for Turnkey Civil Estimation
+ */
+export function calculateTurnkeyCost(areaSqft: number, tier: 'essential' | 'premium' | 'luxury') {
+  const rates = {
+    essential: { min: 1650, max: 1850 },
+    premium: { min: 2100, max: 2400 },
+    luxury: { min: 2750, max: 3200 }
+  };
+  const rate = rates[tier] || rates.premium;
+  return {
+    minRate: rate.min,
+    maxRate: rate.max,
+    minTotal: rate.min * areaSqft,
+    maxTotal: rate.max * areaSqft
+  };
+}
+
+/**
+ * Convenience helper for Interior Design Estimation
+ */
+export function calculateInteriorCost(areaSqft: number, tier: 'essential' | 'premium' | 'luxury') {
+  const rates = {
+    essential: { min: 950, max: 1250 },
+    premium: { min: 1450, max: 1850 },
+    luxury: { min: 2100, max: 2800 }
+  };
+  const rate = rates[tier] || rates.premium;
+  return {
+    minRate: rate.min,
+    maxRate: rate.max,
+    minTotal: rate.min * areaSqft,
+    maxTotal: rate.max * areaSqft
   };
 }

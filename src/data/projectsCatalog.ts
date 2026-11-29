@@ -4,6 +4,8 @@ export interface ProjectDetail {
   title: string;
   subtitle: string;
   category: 'turnkey' | 'interior' | 'architecture' | 'renovation';
+  projectType?: 'interior' | 'construction';
+  scopeType?: 'residential' | 'commercial';
   categoryLabel: string;
   status: 'completed' | 'ongoing' | 'upcoming';
   location: string;
@@ -39,6 +41,8 @@ export const PROJECTS_CATALOG: ProjectDetail[] = [
     title: "The Grand Horizon Villa",
     subtitle: "A contemporary cantilevered sanctuary balancing private family courtyards with expansive entertaining salons.",
     category: "turnkey",
+    projectType: "construction",
+    scopeType: "residential",
     categoryLabel: "Architecture & Turnkey Civil",
     status: "completed",
     location: "Morabadi, Ranchi",
@@ -96,6 +100,8 @@ export const PROJECTS_CATALOG: ProjectDetail[] = [
     title: "The Ivory Penthouse",
     subtitle: "A serene sky residence celebrating muted monochrome palettes, tactile textiles, and bespoke factory joinery.",
     category: "interior",
+    projectType: "interior",
+    scopeType: "residential",
     categoryLabel: "Luxury Interior Execution",
     status: "completed",
     location: "Bailey Road, Patna",
@@ -153,6 +159,8 @@ export const PROJECTS_CATALOG: ProjectDetail[] = [
     title: "Lakeview Duplex Estate",
     subtitle: "A contemporary waterfront duplex featuring dramatic cantilevered balconies and climate-responsive solar shading.",
     category: "turnkey",
+    projectType: "construction",
+    scopeType: "residential",
     categoryLabel: "Contemporary Architecture & Build",
     status: "ongoing",
     location: "New Town, Action Area II, Kolkata",
@@ -209,6 +217,8 @@ export const PROJECTS_CATALOG: ProjectDetail[] = [
     title: "Minimalist Zen Residence",
     subtitle: "A peaceful residential oasis celebrating tactile stone, Japanese joinery nuances, and tranquil indoor greenery.",
     category: "interior",
+    projectType: "interior",
+    scopeType: "residential",
     categoryLabel: "Turnkey Residential Interior",
     status: "completed",
     location: "Adampur, Bhagalpur",
@@ -265,6 +275,8 @@ export const PROJECTS_CATALOG: ProjectDetail[] = [
     title: "The Deoghar Heritage Sanctuary",
     subtitle: "A modern spiritual retreat harmonizing basalt stone masonry, terracotta roof tiles, and quiet internal verandas.",
     category: "architecture",
+    projectType: "construction",
+    scopeType: "commercial",
     categoryLabel: "Architectural & 2D/3D Design",
     status: "completed",
     location: "Castairs Town, Deoghar",
@@ -320,6 +332,8 @@ export const PROJECTS_CATALOG: ProjectDetail[] = [
     title: "Dumka Modern Manor",
     subtitle: "A stately contemporary manor combining industrial steel elements with warm timber finishes in the heart of Santhal Pargana.",
     category: "turnkey",
+    projectType: "interior",
+    scopeType: "commercial",
     categoryLabel: "Turnkey Civil & Architecture",
     status: "ongoing",
     location: "Court Road, Dumka",
