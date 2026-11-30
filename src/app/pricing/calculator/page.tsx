@@ -21,7 +21,7 @@ export default function PricingCalculatorPage() {
           <span className="text-xs uppercase tracking-widest text-[#f1b821] font-bold block mb-2">
             Instant Area Estimator
           </span>
-          <h1 className="text-4xl md:text-6xl font-editorial font-normal text-[#0b162c]">
+          <h1 className="text-4xl md:text-6xl font-bold text-[#0b162c]">
             Cost calculator
           </h1>
         </div>
@@ -106,7 +106,7 @@ export default function PricingCalculatorPage() {
               <span className="text-xs uppercase tracking-widest text-[#f1b821] font-bold block">
                 Estimated Total
               </span>
-              <div className="text-3xl sm:text-4xl font-editorial font-normal text-white">
+              <div className="text-3xl sm:text-4xl font-bold text-white">
                 ₹{((estimate.minTotal + estimate.maxTotal) / 2).toLocaleString('en-IN', { maximumFractionDigits: 0 })}
               </div>
               <p className="text-xs text-white/60 font-mono">

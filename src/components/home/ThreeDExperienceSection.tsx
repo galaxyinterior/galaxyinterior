@@ -66,7 +66,7 @@ export default function ThreeDExperienceSection() {
             <Eye className="w-3.5 h-3.5 text-brand-gold" />
             <span>Design Visualization Pipeline</span>
           </div>
-          <h2 className="text-4xl md:text-6xl font-editorial font-normal tracking-tight text-brand-charcoal leading-[1.1] mb-5">
+          <h2 className="text-4xl md:text-6xl font-bold tracking-tight text-brand-charcoal leading-[1.1] mb-5">
             Your Home. <span className="italic">Before It Exists.</span>
           </h2>
           <p className="text-gray-600 font-light text-base md:text-lg leading-relaxed">
@@ -156,7 +156,7 @@ export default function ThreeDExperienceSection() {
                   </span>
                 </div>
 
-                <h3 className="text-2xl md:text-3xl font-editorial font-normal text-brand-charcoal mb-4 leading-tight">
+                <h3 className="text-2xl md:text-3xl font-bold text-brand-charcoal mb-4 leading-tight">
                   {current.title}
                 </h3>
 

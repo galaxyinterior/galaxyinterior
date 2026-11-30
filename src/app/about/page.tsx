@@ -18,7 +18,7 @@ export default function AboutPage() {
     <div className="pt-24 pb-20 bg-[#f5f6f8] min-h-screen">
       <div className="max-w-[1400px] mx-auto px-6 md:px-10">
         <div className="py-12 border-b border-slate-200">
-          <h1 className="text-4xl md:text-6xl font-editorial font-normal text-[#0b162c]">
+          <h1 className="text-4xl md:text-6xl font-bold text-[#0b162c]">
             About the studio
           </h1>
         </div>
@@ -36,7 +36,7 @@ export default function AboutPage() {
             />
           </div>
           <div className="lg:col-span-5 space-y-6">
-            <h2 className="font-editorial text-3xl md:text-4xl text-[#0b162c]">
+            <h2 className="font-bold text-3xl md:text-4xl text-[#0b162c]">
               Crafting living sanctuaries across Eastern India.
             </h2>
             <p className="text-sm text-[#5c677d] leading-relaxed">
@@ -50,13 +50,13 @@ export default function AboutPage() {
 
         {/* Visual Timeline */}
         <div className="py-12 border-t border-slate-200">
-          <h2 className="font-editorial text-2xl md:text-4xl text-[#0b162c] mb-8">
+          <h2 className="font-bold text-2xl md:text-4xl text-[#0b162c] mb-8">
             Studio timeline
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {TIMELINE.map((t) => (
               <div key={t.year} className="p-6 bg-white border border-slate-200">
-                <span className="font-editorial text-2xl text-[#f1b821] block mb-2">{t.year}</span>
+                <span className="font-bold text-2xl text-[#f1b821] block mb-2">{t.year}</span>
                 <p className="text-xs text-[#0b162c] leading-relaxed">{t.event}</p>
               </div>
             ))}
@@ -65,7 +65,7 @@ export default function AboutPage() {
 
         {/* Team Section */}
         <div className="py-12 border-t border-slate-200">
-          <h2 className="font-editorial text-2xl md:text-4xl text-[#0b162c] mb-8">
+          <h2 className="font-bold text-2xl md:text-4xl text-[#0b162c] mb-8">
             Leadership &amp; Engineering
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-8">
@@ -75,7 +75,7 @@ export default function AboutPage() {
                   <Image src={member.img} alt={member.name} fill sizes="300px" className="object-cover" />
                 </div>
                 <div className="p-4">
-                  <h3 className="font-editorial text-xl text-[#0b162c]">{member.name}</h3>
+                  <h3 className="font-bold text-xl text-[#0b162c]">{member.name}</h3>
                   <span className="text-xs text-[#5c677d] mt-0.5 block">{member.role}</span>
                 </div>
               </div>

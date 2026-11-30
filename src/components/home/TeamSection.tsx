@@ -59,9 +59,9 @@ export default function TeamSection() {
             <Users className="w-3.5 h-3.5" />
             <span>Leadership &amp; Architecture Team</span>
           </div>
-          <h2 className="text-4xl md:text-6xl font-editorial font-normal tracking-tight text-white leading-[1.1] mb-5">
+          <h2 className="text-4xl md:text-6xl font-bold tracking-tight text-white leading-[1.1] mb-5">
             The People Behind <br />
-            <span className="text-gold-gradient font-editorial italic">The Spaces.</span>
+            <span className="text-gold-gradient font-bold italic">The Spaces.</span>
           </h2>
           <p className="text-gray-400 font-light text-sm md:text-base leading-relaxed">
             Galaxy Interior was built on a simple conviction: families deserve transparent, stress-free home building.
@@ -96,7 +96,7 @@ export default function TeamSection() {
                 <span className="text-xs font-mono text-gray-500">Est. 2021</span>
               </div>
 
-              <h3 className="text-3xl md:text-5xl font-editorial font-normal text-white mb-6 leading-tight">
+              <h3 className="text-3xl md:text-5xl font-bold text-white mb-6 leading-tight">
                 Shivashish Ranjan
               </h3>
 
@@ -153,11 +153,11 @@ export default function TeamSection() {
                 className="bg-white/[0.03] border border-white/10 rounded-2xl p-8 hover:border-brand-gold/40 transition-all duration-300 cursor-target group"
               >
                 {/* Avatar / Initials */}
-                <div className="w-16 h-16 rounded-2xl bg-brand-gold/10 border border-brand-gold/20 flex items-center justify-center text-brand-gold font-editorial text-2xl font-bold mb-5">
+                <div className="w-16 h-16 rounded-2xl bg-brand-gold/10 border border-brand-gold/20 flex items-center justify-center text-brand-gold font-bold text-2xl font-bold mb-5">
                   {member.initials}
                 </div>
 
-                <h4 className="text-xl font-editorial font-bold text-white mb-1 group-hover:text-brand-gold transition-colors">
+                <h4 className="text-xl font-bold font-bold text-white mb-1 group-hover:text-brand-gold transition-colors">
                   {member.name}
                 </h4>
                 <div className="text-[11px] uppercase tracking-[0.2em] text-brand-gold/80 font-semibold mb-4">

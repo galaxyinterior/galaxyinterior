@@ -54,7 +54,7 @@ export default function PricingPackagesPage() {
           <span className="text-xs uppercase tracking-widest text-[#f1b821] font-bold block mb-2">
             Specifications &amp; Rates
           </span>
-          <h1 className="text-4xl md:text-6xl font-editorial font-normal text-[#0b162c]">
+          <h1 className="text-4xl md:text-6xl font-bold text-[#0b162c]">
             Turnkey packages
           </h1>
         </div>
@@ -73,7 +73,7 @@ export default function PricingPackagesPage() {
                 <span className="text-xs uppercase tracking-widest text-[#f1b821] font-bold block mb-2">
                   {pkg.name} Tier
                 </span>
-                <div className="font-editorial text-3xl md:text-4xl text-[#0b162c] mb-2">
+                <div className="font-bold text-3xl md:text-4xl text-[#0b162c] mb-2">
                   {pkg.rate}
                 </div>
                 <p className="text-xs text-[#5c677d] mb-6">

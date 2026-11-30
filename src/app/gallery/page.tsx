@@ -100,7 +100,7 @@ export default function GalleryPage() {
             <span className="text-xs uppercase tracking-widest text-[#f1b821] font-bold block mb-2">
               Inspiration Gallery
             </span>
-            <h1 className="text-4xl md:text-6xl font-editorial font-normal text-[#0b162c]">
+            <h1 className="text-4xl md:text-6xl font-bold text-[#0b162c]">
               Design ideas
             </h1>
           </div>
@@ -141,7 +141,7 @@ export default function GalleryPage() {
                 />
               </div>
               <div className="p-4 flex items-center justify-between">
-                <span className="font-editorial text-lg text-[#0b162c] truncate pr-2 group-hover:text-[#f1b821] transition-colors">
+                <span className="font-bold text-lg text-[#0b162c] truncate pr-2 group-hover:text-[#f1b821] transition-colors">
                   {item.title}
                 </span>
                 <span className="text-xs uppercase tracking-widest text-[#f1b821] font-bold shrink-0">
@@ -157,12 +157,12 @@ export default function GalleryPage() {
       {currentLightboxItem && (
         <div className="fixed inset-0 z-50 bg-[#0b162c]/95 backdrop-blur-md flex flex-col justify-between p-6 md:p-10">
           <div className="flex justify-between items-center text-white z-20">
-            <span className="font-editorial text-2xl">
+            <span className="font-bold text-2xl">
               {currentLightboxItem.title}
             </span>
             <button
               onClick={closeLightbox}
-              className="w-10 h-10 border border-white/20 flex items-center justify-center text-white hover:bg-white/10"
+              className="w-10 h-10 border border-white/20 rounded-full flex items-center justify-center text-white hover:bg-white/10"
               aria-label="Close lightbox"
             >
               <X className="w-5 h-5" />
@@ -183,14 +183,14 @@ export default function GalleryPage() {
             {/* Prev/Next buttons */}
             <button
               onClick={prevLightbox}
-              className="absolute left-2 top-1/2 -translate-y-1/2 w-12 h-12 bg-black/50 border border-white/20 text-white flex items-center justify-center hover:bg-white/20"
+              className="absolute left-2 top-1/2 -translate-y-1/2 w-12 h-12 bg-black/50 border border-white/20 rounded-full text-white flex items-center justify-center hover:bg-white/20"
               aria-label="Previous image"
             >
               <ChevronLeft className="w-6 h-6" />
             </button>
             <button
               onClick={nextLightbox}
-              className="absolute right-2 top-1/2 -translate-y-1/2 w-12 h-12 bg-black/50 border border-white/20 text-white flex items-center justify-center hover:bg-white/20"
+              className="absolute right-2 top-1/2 -translate-y-1/2 w-12 h-12 bg-black/50 border border-white/20 rounded-full text-white flex items-center justify-center hover:bg-white/20"
               aria-label="Next image"
             >
               <ChevronRight className="w-6 h-6" />
@@ -204,7 +204,7 @@ export default function GalleryPage() {
             <Link
               href="/#inquire"
               onClick={closeLightbox}
-              className="px-6 py-3 bg-[#f1b821] text-[#0b162c] text-xs uppercase tracking-wider font-bold hover:bg-[#fcd34d]"
+              className="px-8 py-3 bg-[#f1b821] text-[#0b162c] text-xs uppercase tracking-wider font-bold rounded-full hover:bg-[#fcd34d] transition-all"
             >
               Enquire About This Design
             </Link>

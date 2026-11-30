@@ -93,7 +93,7 @@ export function Navbar() {
 
             {/* Nested Mega Menu for Projects */}
             {projectsOpen && (
-              <div className="absolute top-full -left-6 w-[560px] bg-[#0b162c] border border-white/15 shadow-2xl p-5 transition-all text-white">
+              <div className="absolute top-full -left-6 w-[560px] bg-[#0b162c] border border-white/15 shadow-2xl p-5 rounded-2xl transition-all text-white">
                 <div className="grid grid-cols-2 gap-6">
                   {/* Option 1: Interior */}
                   <div className="space-y-3">
@@ -111,7 +111,7 @@ export function Navbar() {
                           className="object-cover group-hover:scale-105 transition-transform duration-300"
                         />
                       </div>
-                      <span className="font-editorial text-lg text-white group-hover:text-[#f1b821] transition-colors font-medium">
+                      <span className="font-bold text-lg text-white group-hover:text-[#f1b821] transition-colors font-medium">
                         Interior
                       </span>
                     </Link>
@@ -151,7 +151,7 @@ export function Navbar() {
                           className="object-cover group-hover:scale-105 transition-transform duration-300"
                         />
                       </div>
-                      <span className="font-editorial text-lg text-white group-hover:text-[#f1b821] transition-colors font-medium">
+                      <span className="font-bold text-lg text-white group-hover:text-[#f1b821] transition-colors font-medium">
                         Construction
                       </span>
                     </Link>
@@ -210,7 +210,7 @@ export function Navbar() {
 
             {/* Visual Thumbnail Menu */}
             {servicesOpen && (
-              <div className="absolute top-full -left-6 w-[560px] bg-[#0b162c] border border-white/15 shadow-2xl p-4 grid grid-cols-2 gap-3 transition-all text-white">
+              <div className="absolute top-full -left-6 w-[560px] bg-[#0b162c] border border-white/15 shadow-2xl p-4 rounded-2xl grid grid-cols-2 gap-3 transition-all text-white">
                 {SERVICE_ITEMS.map((item) => (
                   <Link
                     key={item.link}
@@ -264,14 +264,14 @@ export function Navbar() {
         <div className="hidden lg:flex items-center space-x-5">
           <Link
             href="/#inquire"
-            className="px-5 py-2.5 text-xs uppercase tracking-wider font-bold text-[#0b162c] bg-[#f1b821] hover:bg-[#fcd34d] transition-colors shadow-sm"
+            className="px-6 py-2.5 text-xs uppercase tracking-wider font-bold text-[#0b162c] bg-[#f1b821] hover:bg-[#fcd34d] rounded-full transition-all shadow-sm hover:shadow-md"
           >
             Get a Quote
           </Link>
 
           <Link
             href={user ? "/dashboard" : "/login"}
-            className="w-10 h-10 border border-white/20 flex items-center justify-center text-white hover:border-[#f1b821] hover:text-[#f1b821] transition-colors"
+            className="w-10 h-10 border border-white/20 rounded-full flex items-center justify-center text-white hover:border-[#f1b821] hover:text-[#f1b821] transition-colors"
             title={user ? "Dashboard" : "Client Portal"}
           >
             <User className="w-4 h-4" />
@@ -282,14 +282,14 @@ export function Navbar() {
         <div className="flex items-center space-x-3 lg:hidden">
           <Link
             href={user ? "/dashboard" : "/login"}
-            className="w-9 h-9 border border-white/20 flex items-center justify-center text-white"
+            className="w-9 h-9 border border-white/20 rounded-full flex items-center justify-center text-white"
           >
             <User className="w-4 h-4" />
           </Link>
 
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="w-10 h-10 border border-white/20 flex items-center justify-center text-white"
+            className="w-10 h-10 border border-white/20 rounded-xl flex items-center justify-center text-white"
             aria-label="Toggle menu"
           >
             {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}

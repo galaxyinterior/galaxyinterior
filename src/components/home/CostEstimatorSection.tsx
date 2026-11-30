@@ -21,12 +21,12 @@ export default function CostEstimatorSection() {
           <span className="text-xs uppercase tracking-widest text-[#f1b821] font-bold block mb-2">
             Instant Estimate
           </span>
-          <h2 className="text-3xl md:text-5xl font-editorial font-normal text-[#0b162c]">
+          <h2 className="text-3xl md:text-5xl font-bold text-[#0b162c]">
             How much will it cost?
           </h2>
         </div>
 
-        <div className="bg-white border border-slate-200 p-6 sm:p-10 md:p-12 shadow-sm">
+        <div className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-10 md:p-12 shadow-sm">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             {/* Options */}
             <div className="lg:col-span-7 space-y-7">
@@ -39,9 +39,9 @@ export default function CostEstimatorSection() {
                   <button
                     type="button"
                     onClick={() => setProjectType('interior')}
-                    className={`py-3 px-4 text-sm font-semibold border text-center transition-colors ${
+                    className={`py-3 px-4 text-sm font-semibold rounded-2xl border text-center transition-all ${
                       projectType === 'interior'
-                        ? 'bg-[#0b162c] text-white border-[#0b162c]'
+                        ? 'bg-[#0b162c] text-white border-[#0b162c] shadow-sm'
                         : 'bg-[#f5f6f8] text-[#0b162c] border-slate-200 hover:border-[#0b162c]'
                     }`}
                   >
@@ -50,9 +50,9 @@ export default function CostEstimatorSection() {
                   <button
                     type="button"
                     onClick={() => setProjectType('turnkey')}
-                    className={`py-3 px-4 text-sm font-semibold border text-center transition-colors ${
+                    className={`py-3 px-4 text-sm font-semibold rounded-2xl border text-center transition-all ${
                       projectType === 'turnkey'
-                        ? 'bg-[#0b162c] text-white border-[#0b162c]'
+                        ? 'bg-[#0b162c] text-white border-[#0b162c] shadow-sm'
                         : 'bg-[#f5f6f8] text-[#0b162c] border-slate-200 hover:border-[#0b162c]'
                     }`}
                   >
@@ -93,9 +93,9 @@ export default function CostEstimatorSection() {
                       key={tier}
                       type="button"
                       onClick={() => setPackageTier(tier)}
-                      className={`py-2.5 px-3 text-xs uppercase tracking-wider font-semibold border text-center capitalize transition-colors ${
+                      className={`py-2.5 px-3 text-xs uppercase tracking-wider font-bold rounded-2xl border text-center capitalize transition-all ${
                         packageTier === tier
-                          ? 'bg-[#0b162c] text-[#f1b821] border-[#0b162c]'
+                          ? 'bg-[#0b162c] text-[#f1b821] border-[#0b162c] shadow-sm'
                           : 'bg-[#f5f6f8] text-[#0b162c] border-slate-200 hover:border-[#0b162c]'
                       }`}
                     >
@@ -107,11 +107,11 @@ export default function CostEstimatorSection() {
             </div>
 
             {/* Prominent Estimated Price Card */}
-            <div className="lg:col-span-5 bg-[#0b162c] text-white p-8 text-center space-y-4 shadow-xl">
+            <div className="lg:col-span-5 bg-[#0b162c] text-white p-8 rounded-3xl text-center space-y-4 shadow-xl">
               <span className="text-xs uppercase tracking-widest text-[#f1b821] font-bold block">
                 Estimated Investment
               </span>
-              <div className="text-3xl sm:text-4xl font-editorial font-normal text-white">
+              <div className="text-3xl sm:text-4xl font-bold text-white">
                 ₹{((estimate.minTotal + estimate.maxTotal) / 2).toLocaleString('en-IN', { maximumFractionDigits: 0 })}
               </div>
               <p className="text-xs text-white/60 font-mono">
@@ -121,7 +121,7 @@ export default function CostEstimatorSection() {
               <div className="pt-3">
                 <Link
                   href="/pricing/calculator"
-                  className="inline-flex items-center justify-center space-x-2 w-full py-3.5 bg-[#f1b821] text-[#0b162c] text-xs uppercase tracking-widest font-bold hover:bg-[#fcd34d] transition-colors"
+                  className="inline-flex items-center justify-center space-x-2 w-full py-3.5 bg-[#f1b821] text-[#0b162c] text-xs uppercase tracking-widest font-bold hover:bg-[#fcd34d] rounded-full transition-all shadow-md hover:scale-105"
                 >
                   <span>Detailed Calculator</span>
                   <ArrowRight className="w-3.5 h-3.5" />

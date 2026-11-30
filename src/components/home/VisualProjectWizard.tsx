@@ -106,23 +106,23 @@ export default function VisualProjectWizard() {
           <span className="text-xs uppercase tracking-widest text-[#f1b821] font-bold block mb-2">
             Get Started
           </span>
-          <h2 className="text-3xl md:text-5xl font-editorial font-normal text-[#0b162c]">
+          <h2 className="text-3xl md:text-5xl font-bold text-[#0b162c]">
             Start your project
           </h2>
         </div>
 
         {submitted ? (
-          <div className="bg-white border border-slate-200 p-12 text-center space-y-4 shadow-sm">
+          <div className="bg-white border border-slate-200 rounded-3xl p-12 text-center space-y-4 shadow-sm">
             <div className="w-12 h-12 bg-[#0b162c] text-[#f1b821] rounded-full flex items-center justify-center mx-auto mb-2">
               <Check className="w-6 h-6" />
             </div>
-            <h3 className="font-editorial text-3xl text-[#0b162c]">Consultation Requested</h3>
+            <h3 className="font-bold text-3xl text-[#0b162c]">Consultation Requested</h3>
             <p className="text-sm text-[#5c677d] max-w-md mx-auto">
               Our lead architectural designer will review your specifications and contact you shortly.
             </p>
           </div>
         ) : (
-          <div className="bg-white border border-slate-200 p-6 sm:p-10 shadow-md">
+          <div className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-10 shadow-md">
             {/* Step Progress Bar */}
             <div className="flex items-center justify-between mb-8 pb-4 border-b border-slate-200 text-xs font-mono">
               <span className="text-[#f1b821] font-bold">STEP 0{step} / 06</span>
@@ -145,7 +145,7 @@ export default function VisualProjectWizard() {
                       key={pt.id}
                       type="button"
                       onClick={() => setProjectType(pt.id)}
-                      className={`relative aspect-[4/3] overflow-hidden border text-left transition-all ${
+                      className={`relative aspect-[4/3] overflow-hidden rounded-2xl border text-left transition-all ${
                         projectType === pt.id
                           ? 'border-[#f1b821] ring-2 ring-[#f1b821]'
                           : 'border-slate-200 hover:border-[#0b162c]'
@@ -154,7 +154,7 @@ export default function VisualProjectWizard() {
                       <Image src={pt.img} alt={pt.title} fill sizes="300px" className="object-cover" />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#0b162c]/90 via-[#0b162c]/30 to-transparent" />
                       <div className="absolute inset-0 p-3 flex items-end justify-between">
-                        <span className="text-xs sm:text-sm font-editorial text-white font-medium">
+                        <span className="text-xs sm:text-sm font-bold text-white font-medium">
                           {pt.title}
                         </span>
                         {projectType === pt.id && (
@@ -184,7 +184,7 @@ export default function VisualProjectWizard() {
                           : 'bg-[#f5f6f8] text-[#0b162c] border-slate-200 hover:border-[#0b162c]'
                       }`}
                     >
-                      <span className="font-editorial text-lg">{prop}</span>
+                      <span className="font-bold text-lg">{prop}</span>
                       {propertyType === prop && <Check className="w-4 h-4 text-[#f1b821]" />}
                     </button>
                   ))}
@@ -236,7 +236,7 @@ export default function VisualProjectWizard() {
                       <Image src={ds.img} alt={ds.title} fill sizes="250px" className="object-cover" />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#0b162c]/90 via-[#0b162c]/30 to-transparent" />
                       <div className="absolute inset-0 p-3 flex items-end justify-between">
-                        <span className="text-sm font-editorial text-white">{ds.title}</span>
+                        <span className="text-sm font-bold text-white">{ds.title}</span>
                         {designStyle === ds.id && (
                           <div className="w-4 h-4 bg-[#f1b821] text-[#0b162c] rounded-full flex items-center justify-center">
                             <Check className="w-2.5 h-2.5 stroke-[3]" />
@@ -374,7 +374,7 @@ export default function VisualProjectWizard() {
                 <button
                   type="button"
                   onClick={() => setStep(step - 1)}
-                  className="inline-flex items-center space-x-2 text-xs uppercase tracking-wider font-semibold text-[#5c677d] hover:text-[#0b162c]"
+                  className="inline-flex items-center space-x-2 px-6 py-2.5 border border-slate-200 text-xs uppercase tracking-wider font-semibold text-[#5c677d] hover:text-[#0b162c] rounded-full hover:bg-slate-50 transition-all"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" />
                   <span>Back</span>
@@ -387,7 +387,7 @@ export default function VisualProjectWizard() {
                 <button
                   type="button"
                   onClick={() => setStep(step + 1)}
-                  className="inline-flex items-center space-x-2 px-7 py-3 bg-[#0b162c] text-white text-xs uppercase tracking-widest font-bold hover:bg-[#162442] transition-colors"
+                  className="inline-flex items-center space-x-2 px-8 py-3 bg-[#0b162c] text-white text-xs uppercase tracking-widest font-bold hover:bg-[#162442] rounded-full transition-all hover:scale-105 shadow-sm"
                 >
                   <span>Continue</span>
                   <ArrowRight className="w-3.5 h-3.5 text-[#f1b821]" />
@@ -397,7 +397,7 @@ export default function VisualProjectWizard() {
                   type="button"
                   onClick={handleSubmit}
                   disabled={isSubmitting}
-                  className="inline-flex items-center space-x-2 px-8 py-3 bg-[#f1b821] text-[#0b162c] text-xs uppercase tracking-widest font-bold hover:bg-[#fcd34d] transition-colors disabled:opacity-50 shadow-md"
+                  className="inline-flex items-center space-x-2 px-9 py-3.5 bg-[#f1b821] text-[#0b162c] text-xs uppercase tracking-widest font-bold hover:bg-[#fcd34d] rounded-full transition-all disabled:opacity-50 shadow-md hover:scale-105"
                 >
                   {isSubmitting ? (
                     <>

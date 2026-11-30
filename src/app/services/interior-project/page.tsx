@@ -32,7 +32,7 @@ export default function InteriorProjectPage() {
   const [specsOpen, setSpecsOpen] = useState(false);
 
   return (
-    <div className="pt-20 bg-[#f5f6f8] min-h-screen">
+    <div className="bg-[#f5f6f8] min-h-screen">
       {/* 1. Large Hero Photograph */}
       <section className="relative h-[65vh] min-h-[480px] w-full overflow-hidden bg-[#0b162c]">
         <Image
@@ -48,7 +48,7 @@ export default function InteriorProjectPage() {
           <span className="text-xs uppercase tracking-widest text-[#f1b821] font-semibold mb-2 block">
             Residential Architecture
           </span>
-          <h1 className="text-4xl sm:text-6xl font-editorial font-normal text-white">
+          <h1 className="text-4xl sm:text-6xl font-bold text-white">
             Interior Design
           </h1>
         </div>
@@ -58,7 +58,7 @@ export default function InteriorProjectPage() {
         {/* 2. Visual Service Categories */}
         <section>
           <div className="mb-8">
-            <h2 className="text-2xl md:text-4xl font-editorial font-normal text-[#0b162c]">
+            <h2 className="text-2xl md:text-4xl font-bold text-[#0b162c]">
               Spaces crafted
             </h2>
           </div>
@@ -74,7 +74,7 @@ export default function InteriorProjectPage() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
                 <div className="absolute inset-0 p-4 flex items-end">
-                  <span className="font-editorial text-lg text-white font-medium">{cat.name}</span>
+                  <span className="font-bold text-lg text-white font-medium">{cat.name}</span>
                 </div>
               </div>
             ))}
@@ -84,7 +84,7 @@ export default function InteriorProjectPage() {
         {/* 3. Material Selection */}
         <section className="bg-white p-8 md:p-12 border border-slate-200">
           <div className="mb-8">
-            <h2 className="text-2xl md:text-4xl font-editorial font-normal text-[#0b162c]">
+            <h2 className="text-2xl md:text-4xl font-bold text-[#0b162c]">
               Material standards
             </h2>
           </div>
@@ -106,7 +106,7 @@ export default function InteriorProjectPage() {
         {/* 4. Compact Visual Timeline */}
         <section>
           <div className="mb-8">
-            <h2 className="text-2xl md:text-4xl font-editorial font-normal text-[#0b162c]">
+            <h2 className="text-2xl md:text-4xl font-bold text-[#0b162c]">
               Execution journey
             </h2>
           </div>
@@ -126,7 +126,7 @@ export default function InteriorProjectPage() {
             onClick={() => setSpecsOpen(!specsOpen)}
             className="w-full p-6 flex items-center justify-between text-left"
           >
-            <span className="font-editorial text-xl text-[#0b162c]">
+            <span className="font-bold text-xl text-[#0b162c]">
               Technical specifications &amp; joinery details
             </span>
             <ChevronDown className={`w-5 h-5 text-[#5c677d] transition-transform ${specsOpen ? 'rotate-180' : ''}`} />
@@ -142,21 +142,21 @@ export default function InteriorProjectPage() {
         </section>
 
         {/* 6. Pricing & Consultation Action */}
-        <section className="p-10 bg-[#0b162c] text-white flex flex-col sm:flex-row items-center justify-between gap-6">
+        <section className="p-10 bg-[#0b162c] text-white rounded-3xl flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xl">
           <div>
-            <h2 className="font-editorial text-2xl md:text-3xl">Plan your interior project</h2>
-            <p className="text-xs text-white/70 mt-1">Get an estimate based on your exact layout</p>
+            <h2 className="font-bold text-2xl md:text-3xl text-white">Plan your interior project</h2>
+            <p className="text-sm text-white/80 mt-1">Get an estimate based on your exact layout</p>
           </div>
           <div className="flex items-center space-x-4">
             <Link
               href="/pricing"
-              className="px-6 py-3 border border-white/40 text-xs uppercase tracking-wider font-semibold hover:bg-white hover:text-[#0b162c] transition-colors"
+              className="px-7 py-3.5 border border-white/40 text-xs uppercase tracking-wider font-bold rounded-full text-white hover:bg-white hover:text-[#0b162c] transition-all hover:scale-105"
             >
               View Pricing
             </Link>
             <Link
               href="/#inquire"
-              className="px-6 py-3 bg-[#f1b821] text-[#0b162c] text-xs uppercase tracking-wider font-bold hover:bg-[#fcd34d] transition-colors"
+              className="px-7 py-3.5 bg-[#f1b821] text-[#0b162c] text-xs uppercase tracking-wider font-bold rounded-full hover:bg-[#fcd34d] transition-all hover:scale-105 shadow-md"
             >
               Get a Quote
             </Link>

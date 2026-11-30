@@ -35,7 +35,7 @@ export default function DashboardPage() {
           <span className="text-xs uppercase tracking-widest text-[#f1b821] font-semibold block mb-2">
             Client Portal
           </span>
-          <h1 className="text-3xl md:text-5xl font-editorial font-normal mb-2 text-white">
+          <h1 className="text-3xl md:text-5xl font-bold mb-2 text-white">
             Welcome back, {profile?.name?.split(' ')[0] || 'Client'}
           </h1>
           <p className="text-xs text-white/70 max-w-xl">

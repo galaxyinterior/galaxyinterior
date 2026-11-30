@@ -45,7 +45,7 @@ export default function PlanningSection() {
           <span className="text-xs uppercase tracking-widest text-[#f1b821] font-bold block mb-2">
             Practice Disciplines
           </span>
-          <h2 className="text-3xl md:text-5xl font-editorial font-normal text-[#0b162c]">
+          <h2 className="text-3xl md:text-5xl font-bold text-[#0b162c]">
             What are you planning?
           </h2>
         </div>
@@ -55,7 +55,7 @@ export default function PlanningSection() {
             <Link
               key={tile.title}
               href={tile.href}
-              className="group relative block aspect-[4/3] overflow-hidden bg-neutral-900 border border-slate-200 shadow-sm"
+              className="group relative block aspect-[4/3] overflow-hidden bg-neutral-900 border border-slate-200 rounded-2xl shadow-sm hover:shadow-lg transition-all"
             >
               <Image
                 src={tile.image}
@@ -67,10 +67,10 @@ export default function PlanningSection() {
               <div className="absolute inset-0 bg-gradient-to-t from-[#0b162c]/90 via-[#0b162c]/30 to-transparent transition-opacity group-hover:opacity-95" />
 
               <div className="absolute inset-0 p-6 md:p-8 flex items-end justify-between">
-                <span className="text-xl md:text-2xl font-editorial text-white font-normal tracking-wide group-hover:text-[#f1b821] transition-colors">
+                <span className="text-xl md:text-2xl font-bold text-white tracking-wide group-hover:text-[#f1b821] transition-colors">
                   {tile.title}
                 </span>
-                <div className="w-9 h-9 border border-white/30 flex items-center justify-center text-white transition-all group-hover:bg-[#f1b821] group-hover:text-[#0b162c] group-hover:border-[#f1b821]">
+                <div className="w-10 h-10 border border-white/30 rounded-full flex items-center justify-center text-white transition-all group-hover:bg-[#f1b821] group-hover:text-[#0b162c] group-hover:border-[#f1b821]">
                   <ArrowUpRight className="w-4 h-4" />
                 </div>
               </div>

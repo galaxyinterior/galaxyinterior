@@ -38,7 +38,7 @@ export default function TrustCredibilitySection() {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 pb-16 border-b border-slate-200">
           {METRICS.map((metric) => (
             <div key={metric.label} className="text-center">
-              <span className="block font-editorial text-4xl sm:text-5xl md:text-6xl text-[#0b162c]">
+              <span className="block font-bold text-4xl sm:text-5xl md:text-6xl text-[#0b162c]">
                 {metric.value}
               </span>
               <span className="text-xs uppercase tracking-widest text-[#f1b821] font-bold mt-2 block">
@@ -49,12 +49,12 @@ export default function TrustCredibilitySection() {
         </div>
 
         {/* Customer Review Excerpts */}
-        <div className="pt-16">
+        <div className="pt-16 pb-16 border-b border-slate-200">
           <div className="text-center mb-12">
             <span className="text-xs uppercase tracking-widest text-[#f1b821] font-bold block mb-2">
               Verified Testimonials
             </span>
-            <h2 className="text-3xl md:text-5xl font-editorial font-normal text-[#0b162c]">
+            <h2 className="text-3xl md:text-5xl font-bold text-[#0b162c]">
               Client experiences
             </h2>
           </div>
@@ -85,6 +85,35 @@ export default function TrustCredibilitySection() {
                 </div>
               </div>
             ))}
+          </div>
+        </div>
+
+        {/* Trusted Brand Partners */}
+        <div className="pt-14">
+          <div className="text-center mb-8">
+            <span className="text-xs uppercase tracking-widest text-[#5c677d] font-bold block">
+              Certified Brand Partners &amp; Direct Materials
+            </span>
+          </div>
+          <div className="flex flex-wrap items-center justify-center gap-8 md:gap-14 opacity-80 grayscale hover:grayscale-0 transition-all duration-300">
+            <div className="h-8 flex items-center font-bold text-lg text-slate-700 tracking-wider">
+              CENTURYPLY
+            </div>
+            <div className="h-8 flex items-center font-bold text-lg text-slate-700 tracking-wider">
+              ULTRATECH
+            </div>
+            <div className="h-8 flex items-center font-bold text-lg text-slate-700 tracking-wider">
+              HAVELLS
+            </div>
+            <div className="h-8 flex items-center font-bold text-lg text-slate-700 tracking-wider">
+              KAJARIA
+            </div>
+            <div className="h-8 flex items-center font-bold text-lg text-slate-700 tracking-wider">
+              GODREJ
+            </div>
+            <div className="h-8 flex items-center font-bold text-lg text-slate-700 tracking-wider">
+              GREENPLY
+            </div>
           </div>
         </div>
       </div>

@@ -35,9 +35,9 @@ export default function CTASection() {
         </div>
 
         {/* Headline */}
-        <h2 className="text-4xl sm:text-6xl md:text-7xl font-editorial font-normal tracking-tight text-white leading-[1.08] mb-6">
+        <h2 className="text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-white leading-[1.08] mb-6">
           Homes Designed <br />
-          <span className="text-gold-gradient font-editorial italic">Around You.</span>
+          <span className="text-gold-gradient font-bold italic">Around You.</span>
         </h2>
 
         {/* Description */}

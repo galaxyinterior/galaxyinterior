@@ -56,7 +56,7 @@ export default function ReviewsPage() {
     <div className="pt-24 pb-20 bg-[#f5f6f8] min-h-screen">
       <div className="max-w-[1400px] mx-auto px-6 md:px-10">
         <div className="py-12 border-b border-slate-200 text-center">
-          <h1 className="text-4xl md:text-6xl font-editorial font-normal text-[#0b162c]">
+          <h1 className="text-4xl md:text-6xl font-bold text-[#0b162c]">
             Client experiences
           </h1>
         </div>
@@ -79,7 +79,7 @@ export default function ReviewsPage() {
               </div>
 
               <div className="pt-6 mt-6 border-t border-slate-200">
-                <span className="block font-editorial text-lg text-[#0b162c] font-medium">
+                <span className="block font-bold text-lg text-[#0b162c] font-medium">
                   {rev.name}
                 </span>
                 <span className="text-xs text-[#5c677d] block mt-0.5">

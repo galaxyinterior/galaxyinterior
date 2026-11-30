@@ -53,7 +53,7 @@ export default function FurnitureShopPage() {
             <span className="text-xs uppercase tracking-widest text-[#f1b821] font-bold block mb-2">
               Catalog
             </span>
-            <h1 className="text-4xl md:text-6xl font-editorial font-normal text-[#0b162c]">
+            <h1 className="text-4xl md:text-6xl font-bold text-[#0b162c]">
               Galaxy Shop
             </h1>
             <p className="text-xs text-[#5c677d] font-mono uppercase tracking-wider mt-2">
@@ -95,7 +95,7 @@ export default function FurnitureShopPage() {
                   <span className="text-[11px] uppercase tracking-wider text-[#f1b821] font-bold block">
                     {prod.category}
                   </span>
-                  <h2 className="font-editorial text-xl text-[#0b162c] mt-0.5 truncate">{prod.name}</h2>
+                  <h2 className="font-bold text-xl text-[#0b162c] mt-0.5 truncate">{prod.name}</h2>
                   <span className="text-xs text-[#5c677d] block mt-0.5">{prod.finish}</span>
                   <span className="font-mono text-sm font-semibold text-[#0b162c] block mt-2">
                     {prod.price}

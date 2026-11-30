@@ -174,9 +174,9 @@ export default function ReviewsSection() {
               <Sparkles className="w-3.5 h-3.5 text-brand-gold" />
               <span>Client Voices &amp; Residential Proof</span>
             </div>
-            <h2 className="text-4xl md:text-6xl font-editorial font-normal tracking-tight text-brand-charcoal leading-[1.1]">
+            <h2 className="text-4xl md:text-6xl font-bold tracking-tight text-brand-charcoal leading-[1.1]">
               Built On Trust. <br />
-              <span className="italic font-editorial text-brand-charcoal">Proven In Living.</span>
+              <span className="italic font-bold text-brand-charcoal">Proven In Living.</span>
             </h2>
             <p className="mt-5 text-gray-600 font-light text-base md:text-lg leading-relaxed max-w-xl">
               Authentic stories from homeowners across Jharkhand, Bihar, and West Bengal who trusted Galaxy Interior with their most personal investment.
@@ -242,13 +242,13 @@ export default function ReviewsSection() {
             </div>
 
             {/* Testimonial Quote */}
-            <blockquote className="text-2xl md:text-4xl font-editorial font-normal text-brand-charcoal leading-snug md:leading-relaxed mb-10 italic">
+            <blockquote className="text-2xl md:text-4xl font-bold text-brand-charcoal leading-snug md:leading-relaxed mb-10 italic">
               &ldquo;{currentReview.review}&rdquo;
             </blockquote>
 
             {/* Author details */}
             <div className="flex items-center gap-4 pt-8 border-t border-gray-100">
-              <div className="w-14 h-14 rounded-2xl bg-brand-gold/10 border border-brand-gold/20 flex items-center justify-center text-brand-gold font-editorial text-xl font-bold">
+              <div className="w-14 h-14 rounded-2xl bg-brand-gold/10 border border-brand-gold/20 flex items-center justify-center text-brand-gold font-bold text-xl font-bold">
                 {currentReview.name.charAt(0).toUpperCase()}
               </div>
               <div>
@@ -284,7 +284,7 @@ export default function ReviewsSection() {
         {/* Client Trust Metrics Strip */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
           <div className="p-6 rounded-2xl bg-white border border-[#ded8cb] shadow-sm">
-            <div className="text-3xl md:text-4xl font-editorial font-bold text-brand-charcoal mb-1">
+            <div className="text-3xl md:text-4xl font-bold font-bold text-brand-charcoal mb-1">
               4.9 <span className="text-base text-brand-gold">/ 5.0</span>
             </div>
             <div className="text-xs uppercase tracking-wider text-gray-500 font-medium">
@@ -292,7 +292,7 @@ export default function ReviewsSection() {
             </div>
           </div>
           <div className="p-6 rounded-2xl bg-white border border-[#ded8cb] shadow-sm">
-            <div className="text-3xl md:text-4xl font-editorial font-bold text-brand-charcoal mb-1">
+            <div className="text-3xl md:text-4xl font-bold font-bold text-brand-charcoal mb-1">
               120+
             </div>
             <div className="text-xs uppercase tracking-wider text-gray-500 font-medium">
@@ -300,7 +300,7 @@ export default function ReviewsSection() {
             </div>
           </div>
           <div className="p-6 rounded-2xl bg-white border border-[#ded8cb] shadow-sm">
-            <div className="text-3xl md:text-4xl font-editorial font-bold text-brand-charcoal mb-1">
+            <div className="text-3xl md:text-4xl font-bold font-bold text-brand-charcoal mb-1">
               100%
             </div>
             <div className="text-xs uppercase tracking-wider text-gray-500 font-medium">
@@ -308,7 +308,7 @@ export default function ReviewsSection() {
             </div>
           </div>
           <div className="p-6 rounded-2xl bg-white border border-[#ded8cb] shadow-sm">
-            <div className="text-3xl md:text-4xl font-editorial font-bold text-brand-charcoal mb-1">
+            <div className="text-3xl md:text-4xl font-bold font-bold text-brand-charcoal mb-1">
               10-Year
             </div>
             <div className="text-xs uppercase tracking-wider text-gray-500 font-medium">
@@ -354,7 +354,7 @@ export default function ReviewsSection() {
                 <div className="w-16 h-16 rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600 mx-auto mb-5">
                   <CheckCircle2 className="w-8 h-8" />
                 </div>
-                <h3 className="text-2xl font-editorial font-bold text-brand-charcoal mb-2">
+                <h3 className="text-2xl font-bold font-bold text-brand-charcoal mb-2">
                   Thank You For Your Feedback!
                 </h3>
                 <p className="text-sm text-gray-600 font-light leading-relaxed max-w-sm mx-auto">
@@ -368,7 +368,7 @@ export default function ReviewsSection() {
                     <ShieldCheck className="w-3.5 h-3.5" />
                     <span>Verified Review Portal</span>
                   </div>
-                  <h3 id="modal-title" className="text-2xl md:text-3xl font-editorial font-bold text-brand-charcoal">
+                  <h3 id="modal-title" className="text-2xl md:text-3xl font-bold font-bold text-brand-charcoal">
                     Share Your Experience
                   </h3>
                   <p className="text-xs text-gray-500 font-light mt-1">

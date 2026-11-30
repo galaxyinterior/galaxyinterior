@@ -50,7 +50,7 @@ function ProjectsContent() {
             <span className="text-xs uppercase tracking-widest text-[#f1b821] font-bold block mb-2">
               Portfolio
             </span>
-            <h1 className="text-4xl md:text-6xl font-editorial font-normal text-[#0b162c]">
+            <h1 className="text-4xl md:text-6xl font-bold text-[#0b162c]">
               Landmark Projects
             </h1>
             {(typeParam || scopeParam) && (
@@ -98,7 +98,7 @@ function ProjectsContent() {
                 </div>
                 <div className="pt-4 flex items-baseline justify-between">
                   <div>
-                    <h2 className="font-editorial text-2xl text-[#0b162c] group-hover:text-[#f1b821] transition-colors">
+                    <h2 className="font-bold text-2xl text-[#0b162c] group-hover:text-[#f1b821] transition-colors">
                       {project.title}
                     </h2>
                     <p className="text-xs text-[#5c677d] tracking-wide mt-1">
@@ -112,7 +112,7 @@ function ProjectsContent() {
               </Link>
             ))
           ) : (
-            <div className="col-span-full py-16 text-center text-[#5c677d] font-editorial text-xl">
+            <div className="col-span-full py-16 text-center text-[#5c677d] font-bold text-xl">
               No projects found in this category.
             </div>
           )}

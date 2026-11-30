@@ -91,9 +91,9 @@ export default function WhyGalaxySection() {
               <Scale className="w-3.5 h-3.5 text-brand-gold" />
               <span>The Galaxy Standard • Uncompromising Quality</span>
             </div>
-            <h2 className="text-4xl md:text-6xl font-editorial font-normal tracking-tight text-brand-charcoal leading-[1.1]">
+            <h2 className="text-4xl md:text-6xl font-bold tracking-tight text-brand-charcoal leading-[1.1]">
               Why Discerning Clients <br />
-              <span className="italic font-editorial text-brand-charcoal">Choose One Unified Practice</span>
+              <span className="italic font-bold text-brand-charcoal">Choose One Unified Practice</span>
             </h2>
             <p className="mt-5 text-gray-600 font-light text-base md:text-lg leading-relaxed max-w-xl">
               Building a luxury home should be an inspiring milestone, not months of stressful contractor mediation. Here is how we guarantee your peace of mind.
@@ -195,7 +195,7 @@ export default function WhyGalaxySection() {
                     <div className="w-12 h-12 rounded-2xl bg-brand-gold/10 border border-brand-gold/20 flex items-center justify-center text-brand-gold mb-6">
                       <Icon className="w-6 h-6" />
                     </div>
-                    <h3 className="text-xl font-editorial font-bold text-brand-charcoal mb-3">
+                    <h3 className="text-xl font-bold font-bold text-brand-charcoal mb-3">
                       {p.title}
                     </h3>
                     <p className="text-xs md:text-sm text-gray-600 font-light leading-relaxed mb-6">
@@ -218,7 +218,7 @@ export default function WhyGalaxySection() {
             <span className="text-[11px] uppercase tracking-[0.2em] text-brand-gold font-semibold block mb-2">
               Contractual Assurance
             </span>
-            <h4 className="text-2xl md:text-3xl font-editorial font-normal">
+            <h4 className="text-2xl md:text-3xl font-bold">
               Fixed Timelines. Milestone Escrow Payments.
             </h4>
             <p className="text-gray-400 text-xs md:text-sm font-light mt-2 leading-relaxed">

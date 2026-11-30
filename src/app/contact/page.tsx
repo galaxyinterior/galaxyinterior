@@ -64,7 +64,7 @@ export default function ContactPage() {
       <div className="max-w-[1400px] mx-auto px-6 md:px-10">
         <div className="py-12 border-b border-slate-200 flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div>
-            <h1 className="text-4xl md:text-6xl font-editorial font-normal text-[#0b162c]">
+            <h1 className="text-4xl md:text-6xl font-bold text-[#0b162c]">
               Contact the studio
             </h1>
           </div>
@@ -92,13 +92,13 @@ export default function ContactPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 py-12">
           {/* Office Directory */}
           <div className="lg:col-span-7 space-y-6">
-            <h2 className="font-editorial text-2xl md:text-3xl text-[#0b162c] mb-6">
+            <h2 className="font-bold text-2xl md:text-3xl text-[#0b162c] mb-6">
               Studio locations
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               {OFFICES.map((off) => (
                 <div key={off.city} className="p-6 bg-white border border-slate-200 hover:border-[#f1b821] transition-all">
-                  <h3 className="font-editorial text-xl text-[#0b162c] mb-2">{off.city}</h3>
+                  <h3 className="font-bold text-xl text-[#0b162c] mb-2">{off.city}</h3>
                   <p className="text-xs text-[#5c677d] leading-relaxed mb-4">{off.address}</p>
                   <a
                     href={`tel:${off.phone.replace(/\s+/g, '')}`}
@@ -113,7 +113,7 @@ export default function ContactPage() {
 
           {/* Consultation Form */}
           <div className="lg:col-span-5 bg-white border border-slate-200 p-8 shadow-sm">
-            <h2 className="font-editorial text-2xl text-[#0b162c] mb-6">
+            <h2 className="font-bold text-2xl text-[#0b162c] mb-6">
               Request consultation
             </h2>
 
@@ -122,7 +122,7 @@ export default function ContactPage() {
                 <div className="w-10 h-10 bg-[#0b162c] text-[#f1b821] rounded-full flex items-center justify-center mx-auto mb-2">
                   <Check className="w-5 h-5" />
                 </div>
-                <h3 className="font-editorial text-2xl text-[#0b162c]">Message Received</h3>
+                <h3 className="font-bold text-2xl text-[#0b162c]">Message Received</h3>
                 <p className="text-xs text-[#5c677d]">
                   Our design team will contact you shortly to schedule your consultation.
                 </p>

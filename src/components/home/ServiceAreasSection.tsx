@@ -86,9 +86,9 @@ export default function ServiceAreasSection() {
               <Compass className="w-3.5 h-3.5 text-brand-gold" />
               <span>Regional Presence • Eastern India</span>
             </div>
-            <h2 className="text-4xl md:text-6xl font-editorial font-normal tracking-tight text-brand-charcoal leading-[1.1]">
+            <h2 className="text-4xl md:text-6xl font-bold tracking-tight text-brand-charcoal leading-[1.1]">
               Where We Build. <br />
-              <span className="italic font-editorial text-brand-charcoal">11 Operational Hubs.</span>
+              <span className="italic font-bold text-brand-charcoal">11 Operational Hubs.</span>
             </h2>
             <p className="mt-5 text-gray-600 font-light text-base md:text-lg leading-relaxed max-w-xl">
               Unlike remote design agencies, Galaxy Interior deploys dedicated in-house resident engineers and site supervisors across 11 key cities in Jharkhand, Bihar, and West Bengal.
@@ -127,7 +127,7 @@ export default function ServiceAreasSection() {
                   <span className="text-[10px] uppercase tracking-[0.2em] font-mono text-brand-gold font-bold">
                     {region.badge}
                   </span>
-                  <h3 className="text-2xl font-editorial font-bold text-brand-charcoal mt-1">
+                  <h3 className="text-2xl font-bold font-bold text-brand-charcoal mt-1">
                     {region.state}
                   </h3>
                 </div>
@@ -195,7 +195,7 @@ export default function ServiceAreasSection() {
               <div className="inline-flex items-center gap-2 text-brand-gold text-[11px] uppercase tracking-[0.2em] font-semibold mb-1">
                 <span>Direct Site Accountability</span>
               </div>
-              <h4 className="text-xl md:text-2xl font-editorial font-normal text-white">
+              <h4 className="text-xl md:text-2xl font-bold text-white">
                 Not in a listed hub? We accept custom commissions across Eastern India.
               </h4>
               <p className="text-xs text-gray-400 font-light leading-relaxed mt-1.5 max-w-2xl">

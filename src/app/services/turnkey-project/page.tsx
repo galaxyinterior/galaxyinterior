@@ -23,7 +23,7 @@ export default function TurnkeyProjectPage() {
   const [specsOpen, setSpecsOpen] = useState(false);
 
   return (
-    <div className="pt-20 bg-[#f5f6f8] min-h-screen">
+    <div className="bg-[#f5f6f8] min-h-screen">
       <section className="relative h-[65vh] min-h-[480px] w-full overflow-hidden bg-[#0b162c]">
         <Image
           src="/services/service_turnkey_1787300070398.jpg"
@@ -38,7 +38,7 @@ export default function TurnkeyProjectPage() {
           <span className="text-xs uppercase tracking-widest text-[#f1b821] font-semibold mb-2 block">
             End-To-End Ownership
           </span>
-          <h1 className="text-4xl sm:text-6xl font-editorial font-normal text-white">
+          <h1 className="text-4xl sm:text-6xl font-bold text-white">
             Turnkey Projects
           </h1>
         </div>
@@ -47,7 +47,7 @@ export default function TurnkeyProjectPage() {
       <div className="max-w-[1400px] mx-auto px-6 md:px-10 py-16 space-y-20">
         <section>
           <div className="mb-8">
-            <h2 className="text-2xl md:text-4xl font-editorial font-normal text-[#0b162c]">
+            <h2 className="text-2xl md:text-4xl font-bold text-[#0b162c]">
               Turnkey coverage
             </h2>
           </div>
@@ -63,7 +63,7 @@ export default function TurnkeyProjectPage() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
                 <div className="absolute inset-0 p-4 flex items-end">
-                  <span className="font-editorial text-base sm:text-lg text-white font-medium">{cat.name}</span>
+                  <span className="font-bold text-base sm:text-lg text-white font-medium">{cat.name}</span>
                 </div>
               </div>
             ))}
@@ -72,7 +72,7 @@ export default function TurnkeyProjectPage() {
 
         <section>
           <div className="mb-8">
-            <h2 className="text-2xl md:text-4xl font-editorial font-normal text-[#0b162c]">
+            <h2 className="text-2xl md:text-4xl font-bold text-[#0b162c]">
               From plot to key handover
             </h2>
           </div>
@@ -91,7 +91,7 @@ export default function TurnkeyProjectPage() {
             onClick={() => setSpecsOpen(!specsOpen)}
             className="w-full p-6 flex items-center justify-between text-left"
           >
-            <span className="font-editorial text-xl text-[#0b162c]">
+            <span className="font-bold text-xl text-[#0b162c]">
               Contractual terms &amp; milestone schedules
             </span>
             <ChevronDown className={`w-5 h-5 text-[#5c677d] transition-transform ${specsOpen ? 'rotate-180' : ''}`} />
@@ -105,21 +105,21 @@ export default function TurnkeyProjectPage() {
           )}
         </section>
 
-        <section className="p-10 bg-[#0b162c] text-white flex flex-col sm:flex-row items-center justify-between gap-6">
+        <section className="p-10 bg-[#0b162c] text-white rounded-3xl flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xl">
           <div>
-            <h2 className="font-editorial text-2xl md:text-3xl">Turnkey packages</h2>
-            <p className="text-xs text-white/70 mt-1">Review turnkey pricing tiers and packages</p>
+            <h2 className="font-bold text-2xl md:text-3xl text-white">Turnkey packages</h2>
+            <p className="text-sm text-white/80 mt-1">Review turnkey pricing tiers and packages</p>
           </div>
           <div className="flex items-center space-x-4">
             <Link
               href="/pricing/packages"
-              className="px-6 py-3 border border-white/40 text-xs uppercase tracking-wider font-semibold hover:bg-white hover:text-[#0b162c] transition-colors"
+              className="px-7 py-3.5 border border-white/40 text-xs uppercase tracking-wider font-bold rounded-full text-white hover:bg-white hover:text-[#0b162c] transition-all hover:scale-105"
             >
               View Packages
             </Link>
             <Link
               href="/#inquire"
-              className="px-6 py-3 bg-[#f1b821] text-[#0b162c] text-xs uppercase tracking-wider font-bold hover:bg-[#fcd34d] transition-colors"
+              className="px-7 py-3.5 bg-[#f1b821] text-[#0b162c] text-xs uppercase tracking-wider font-bold rounded-full hover:bg-[#fcd34d] transition-all hover:scale-105 shadow-md"
             >
               Get a Quote
             </Link>

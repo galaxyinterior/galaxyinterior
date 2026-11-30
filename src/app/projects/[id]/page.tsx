@@ -98,7 +98,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
   const similarProjects = PROJECTS_CATALOG.filter(p => p.id !== project.id).slice(0, 3);
 
   return (
-    <div className="pt-20 bg-[#f5f6f8] min-h-screen">
+    <div className="bg-[#f5f6f8] min-h-screen">
       {/* Full-width cover photograph */}
       <section className="relative h-[70vh] min-h-[500px] w-full overflow-hidden bg-[#0b162c]">
         <Image
@@ -121,7 +121,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           <span className="text-xs uppercase tracking-widest text-[#f1b821] font-bold mb-2 block">
             {project.categoryLabel}
           </span>
-          <h1 className="text-4xl sm:text-6xl font-editorial font-normal text-white">
+          <h1 className="text-4xl sm:text-6xl font-bold text-white">
             {project.title}
           </h1>
         </div>
@@ -156,7 +156,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             <span className="text-xs uppercase tracking-widest text-[#f1b821] font-bold block mb-2">
               Photography
             </span>
-            <h2 className="text-2xl md:text-4xl font-editorial font-normal text-[#0b162c]">
+            <h2 className="text-2xl md:text-4xl font-bold text-[#0b162c]">
               Gallery
             </h2>
           </div>
@@ -181,7 +181,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             <span className="text-xs uppercase tracking-widest text-[#f1b821] font-bold block mb-2">
               More Architecture
             </span>
-            <h2 className="text-2xl md:text-4xl font-editorial font-normal text-[#0b162c]">
+            <h2 className="text-2xl md:text-4xl font-bold text-[#0b162c]">
               Similar projects
             </h2>
           </div>
@@ -198,7 +198,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                   />
                 </div>
                 <div className="pt-4">
-                  <h3 className="font-editorial text-xl text-[#0b162c] group-hover:text-[#f1b821] transition-colors">
+                  <h3 className="font-bold text-xl text-[#0b162c] group-hover:text-[#f1b821] transition-colors">
                     {sim.title}
                   </h3>
                   <p className="text-xs text-[#5c677d] mt-1">{sim.location}</p>
@@ -211,7 +211,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         {/* Action Bar */}
         <section className="p-10 bg-[#0b162c] text-white flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xl">
           <div>
-            <h2 className="font-editorial text-2xl md:text-3xl text-white">Interested in a similar design?</h2>
+            <h2 className="font-bold text-2xl md:text-3xl text-white">Interested in a similar design?</h2>
             <p className="text-xs text-white/70 mt-1">Consult with our studio for your residence</p>
           </div>
           <Link

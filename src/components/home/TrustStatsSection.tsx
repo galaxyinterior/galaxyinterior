@@ -102,9 +102,9 @@ export default function TrustStatsSection() {
               <Award className="w-3.5 h-3.5" />
               <span>Verified Standards • Eastern India</span>
             </div>
-            <h2 className="text-3xl md:text-5xl font-normal font-editorial tracking-tight text-white leading-tight">
+            <h2 className="text-3xl md:text-5xl font-normal font-bold tracking-tight text-white leading-tight">
               Precision in Planning. <br />
-              <span className="text-gold-gradient font-editorial italic">Integrity in Every Sq. Ft.</span>
+              <span className="text-gold-gradient font-bold italic">Integrity in Every Sq. Ft.</span>
             </h2>
           </div>
           <div className="max-w-md">
@@ -129,7 +129,7 @@ export default function TrustStatsSection() {
                   </span>
                   <span className="text-xs text-white/30 font-mono">0{idx + 1}</span>
                 </div>
-                <div className="text-4xl md:text-5xl font-editorial font-bold text-white tracking-tight mb-2 group-hover:text-brand-gold transition-colors">
+                <div className="text-4xl md:text-5xl font-bold font-bold text-white tracking-tight mb-2 group-hover:text-brand-gold transition-colors">
                   {metric.value}
                 </div>
                 <h3 className="text-base font-semibold text-white/90 mb-3 tracking-wide">
@@ -150,7 +150,7 @@ export default function TrustStatsSection() {
               <span className="text-[11px] uppercase tracking-[0.2em] text-brand-gold font-semibold block mb-1">
                 The Galaxy Standard
               </span>
-              <h3 className="text-2xl md:text-3xl font-editorial text-white">
+              <h3 className="text-2xl md:text-3xl font-bold text-white">
                 How We Protect Your Investment
               </h3>
             </div>

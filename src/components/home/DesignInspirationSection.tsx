@@ -95,9 +95,9 @@ export default function DesignInspirationSection() {
               <Palette className="w-3.5 h-3.5 text-brand-gold" />
               <span>Interior Design Library</span>
             </div>
-            <h2 className="text-4xl md:text-6xl font-editorial font-normal tracking-tight text-brand-charcoal leading-[1.1]">
+            <h2 className="text-4xl md:text-6xl font-bold tracking-tight text-brand-charcoal leading-[1.1]">
               Find Your Style. <br />
-              <span className="italic font-editorial text-brand-charcoal">Explore What We Craft.</span>
+              <span className="italic font-bold text-brand-charcoal">Explore What We Craft.</span>
             </h2>
             <p className="mt-5 text-gray-600 font-light text-base md:text-lg leading-relaxed max-w-xl">
               Browse our curated collection of verified interior finishes and architectural elements that we design, procure, and install across residential and commercial projects.
@@ -147,7 +147,7 @@ export default function DesignInspirationSection() {
                     
                     {/* Bottom Details */}
                     <div>
-                      <h3 className="text-xl md:text-2xl font-editorial font-bold text-white mb-2 group-hover:text-brand-gold transition-colors">
+                      <h3 className="text-xl md:text-2xl font-bold font-bold text-white mb-2 group-hover:text-brand-gold transition-colors">
                         {tile.title}
                       </h3>
                       <p className="text-xs text-white/80 font-light leading-relaxed mb-4 max-w-md">

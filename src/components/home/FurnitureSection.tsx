@@ -141,9 +141,9 @@ export default function FurnitureSection() {
               <Armchair className="w-3.5 h-3.5 text-brand-gold" />
               <span>Custom Furniture &amp; Bespoke Woodwork</span>
             </div>
-            <h2 className="text-4xl md:text-6xl font-editorial font-normal tracking-tight text-brand-charcoal leading-[1.1]">
+            <h2 className="text-4xl md:text-6xl font-bold tracking-tight text-brand-charcoal leading-[1.1]">
               Furniture Crafted <br />
-              <span className="italic font-editorial text-brand-charcoal">To Fit Your Architecture.</span>
+              <span className="italic font-bold text-brand-charcoal">To Fit Your Architecture.</span>
             </h2>
             <p className="mt-5 text-gray-600 font-light text-base md:text-lg leading-relaxed max-w-xl">
               Off-the-shelf furniture rarely fits a custom home. Every piece from our studio is custom engineered in-house to millimetric room measurements using certified marine-grade timbers, Italian marble, and German hardware.
@@ -205,7 +205,7 @@ export default function FurnitureSection() {
                 <div className="text-[11px] font-mono text-gray-400 uppercase tracking-wider mb-2">
                   {item.specs}
                 </div>
-                <h3 className="text-xl font-editorial font-bold text-brand-charcoal mb-3 group-hover:text-brand-navy transition-colors leading-snug">
+                <h3 className="text-xl font-bold font-bold text-brand-charcoal mb-3 group-hover:text-brand-navy transition-colors leading-snug">
                   {item.title}
                 </h3>
                 <p className="text-xs text-gray-600 font-light leading-relaxed mb-5 flex-grow">
@@ -235,7 +235,7 @@ export default function FurnitureSection() {
             <span className="text-[11px] uppercase tracking-[0.25em] text-brand-gold font-bold">
               Factory Precision Standards
             </span>
-            <h3 className="text-2xl md:text-3xl font-editorial font-normal text-brand-charcoal mt-2">
+            <h3 className="text-2xl md:text-3xl font-bold text-brand-charcoal mt-2">
               Why Bespoke Joinery Outlasts Readymade
             </h3>
           </div>

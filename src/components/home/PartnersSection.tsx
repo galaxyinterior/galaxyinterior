@@ -156,9 +156,9 @@ export default function PartnersSection() {
               <ShieldCheck className="w-3.5 h-3.5" />
               <span>Material Integrity &amp; Tier-1 Procurement</span>
             </div>
-            <h2 className="text-4xl md:text-6xl font-editorial font-normal tracking-tight text-white leading-[1.1]">
+            <h2 className="text-4xl md:text-6xl font-bold tracking-tight text-white leading-[1.1]">
               Only Certified Brands. <br />
-              <span className="text-gold-gradient font-editorial italic">Never A Compromise.</span>
+              <span className="text-gold-gradient font-bold italic">Never A Compromise.</span>
             </h2>
             <p className="mt-5 text-gray-400 font-light text-base md:text-lg leading-relaxed max-w-xl">
               A luxury home is only as enduring as what lies behind its plaster and veneer. We procure directly from India&apos;s leading manufacturers with zero counterfeit risk and transferable factory warranties.
@@ -214,7 +214,7 @@ export default function PartnersSection() {
                 <div className="w-10 h-10 rounded-xl bg-brand-gold/10 border border-brand-gold/20 flex items-center justify-center text-brand-gold mb-5 group-hover:scale-110 transition-transform">
                   <Icon className="w-5 h-5" />
                 </div>
-                <h4 className="text-lg font-editorial font-bold text-white mb-1">
+                <h4 className="text-lg font-bold font-bold text-white mb-1">
                   {col.title}
                 </h4>
                 <div className="text-[11px] font-mono text-brand-gold uppercase tracking-wider mb-3">

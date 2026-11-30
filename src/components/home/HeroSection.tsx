@@ -65,7 +65,7 @@ export default function HeroSection() {
   };
 
   return (
-    <section className="relative h-[88vh] min-h-[560px] max-h-[900px] w-full overflow-hidden bg-[#0b162c] pt-20">
+    <section className="relative h-[88vh] min-h-[560px] max-h-[900px] w-full overflow-hidden bg-[#0b162c]">
       {/* Background Slides */}
       {slides.map((slide, idx) => (
         <div
@@ -89,21 +89,21 @@ export default function HeroSection() {
       {/* Hero Content */}
       <div className="relative z-20 h-full max-w-[1400px] mx-auto px-6 md:px-10 flex flex-col justify-end pb-16 md:pb-24">
         <div className="max-w-2xl space-y-6">
-          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-editorial font-normal text-white leading-[1.08] tracking-tight">
+          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-[1.08] tracking-tight">
             Spaces You&apos;ll Love Living In.
           </h1>
 
           <div className="flex flex-wrap items-center gap-4 pt-2">
             <Link
               href="/gallery"
-              className="px-7 py-3.5 bg-[#f1b821] text-[#0b162c] text-xs uppercase tracking-widest font-bold hover:bg-[#fcd34d] transition-all shadow-md"
+              className="px-8 py-3.5 bg-[#f1b821] text-[#0b162c] text-xs uppercase tracking-widest font-bold hover:bg-[#fcd34d] rounded-full transition-all shadow-md hover:scale-105"
             >
               Explore Designs
             </Link>
 
             <Link
               href="/#inquire"
-              className="px-7 py-3.5 bg-transparent border border-white/40 text-white text-xs uppercase tracking-widest font-semibold hover:bg-white hover:text-[#0b162c] transition-colors"
+              className="px-8 py-3.5 bg-transparent border border-white/40 text-white text-xs uppercase tracking-widest font-semibold hover:bg-white hover:text-[#0b162c] rounded-full transition-all hover:scale-105"
             >
               Get a Quote
             </Link>
@@ -112,11 +112,11 @@ export default function HeroSection() {
 
         {/* Slide Controls */}
         {slides.length > 1 && (
-          <div className="absolute bottom-16 right-6 md:right-10 flex items-center space-x-3 text-white/80">
+          <div className="absolute bottom-16 right-24 md:right-28 flex items-center space-x-3 text-white/80">
             <button
               onClick={prevSlide}
               aria-label="Previous slide"
-              className="w-10 h-10 border border-white/20 flex items-center justify-center hover:bg-white/10 transition-colors"
+              className="w-10 h-10 border border-white/20 rounded-full flex items-center justify-center hover:bg-white/10 transition-colors"
             >
               <ChevronLeft className="w-5 h-5" />
             </button>
@@ -126,7 +126,7 @@ export default function HeroSection() {
             <button
               onClick={nextSlide}
               aria-label="Next slide"
-              className="w-10 h-10 border border-white/20 flex items-center justify-center hover:bg-white/10 transition-colors"
+              className="w-10 h-10 border border-white/20 rounded-full flex items-center justify-center hover:bg-white/10 transition-colors"
             >
               <ChevronRight className="w-5 h-5" />
             </button>

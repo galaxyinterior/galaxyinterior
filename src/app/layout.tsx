@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Inter, Cormorant_Garamond } from 'next/font/google';
+import { Inter } from 'next/font/google';
 import './globals.css';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
@@ -8,12 +8,6 @@ import { Analytics } from '@vercel/analytics/next';
 import { FirebaseAnalyticsTracker } from '@/components/analytics/FirebaseAnalytics';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
-const cormorant = Cormorant_Garamond({
-  subsets: ['latin'],
-  variable: '--font-cormorant',
-  weight: ['400', '500', '600', '700'],
-  display: 'swap',
-});
 
 export const metadata: Metadata = {
   title: {
@@ -115,10 +109,10 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className={`${inter.variable} ${cormorant.variable} min-h-screen flex flex-col font-sans bg-[#faf8f5] text-[#0c121e] antialiased selection:bg-[#f1b821]/20`}>
+      <body className={`${inter.variable} min-h-screen flex flex-col font-sans bg-[#f5f6f8] text-[#0b162c] antialiased selection:bg-[#f1b821]/20`}>
         <AuthProvider>
           <Navbar />
-          <main className="flex-grow pt-[68px] md:pt-[76px] lg:pt-[106px]">
+          <main className="flex-grow">
             {children}
           </main>
           <Footer />

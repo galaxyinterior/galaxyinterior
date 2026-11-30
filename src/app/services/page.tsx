@@ -44,7 +44,7 @@ export default function ServicesPage() {
         {/* Header */}
         <div className="py-12 border-b border-slate-200 flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
-            <h1 className="text-4xl md:text-6xl font-editorial font-normal text-[#0b162c]">
+            <h1 className="text-4xl md:text-6xl font-bold text-[#0b162c]">
               Our disciplines
             </h1>
           </div>
@@ -76,7 +76,7 @@ export default function ServicesPage() {
               </div>
               <div className="p-6 flex items-center justify-between">
                 <div>
-                  <h2 className="font-editorial text-2xl text-[#0b162c] group-hover:text-[#f1b821] transition-colors">
+                  <h2 className="font-bold text-2xl text-[#0b162c] group-hover:text-[#f1b821] transition-colors">
                     {srv.title}
                   </h2>
                   <span className="text-xs text-[#5c677d] block mt-1">

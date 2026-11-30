@@ -93,7 +93,7 @@ export default function ExploreRoomsSection() {
             <span className="text-xs uppercase tracking-widest text-[#f1b821] font-bold block mb-2">
               Room Inspirations
             </span>
-            <h2 className="text-3xl md:text-5xl font-editorial font-normal text-[#0b162c]">
+            <h2 className="text-3xl md:text-5xl font-bold text-[#0b162c]">
               Explore by room
             </h2>
           </div>
@@ -113,10 +113,10 @@ export default function ExploreRoomsSection() {
             <button
               key={cat.id}
               onClick={() => setActiveCategory(cat.id)}
-              className={`px-4 py-2 text-sm whitespace-nowrap transition-colors border-b-2 font-medium ${
+              className={`px-5 py-2 text-sm whitespace-nowrap rounded-full transition-all font-semibold ${
                 activeCategory === cat.id
-                  ? 'border-[#0b162c] text-[#0b162c]'
-                  : 'border-transparent text-[#5c677d] hover:text-[#0b162c]'
+                  ? 'bg-[#0b162c] text-white shadow-sm'
+                  : 'bg-white text-[#5c677d] border border-slate-200 hover:text-[#0b162c] hover:border-[#0b162c]'
               }`}
             >
               {cat.name}
@@ -130,7 +130,7 @@ export default function ExploreRoomsSection() {
             <Link
               key={design.title}
               href={`/gallery?room=${activeCategory}`}
-              className="group block bg-[#f5f6f8] border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition-shadow"
+              className="group block bg-[#f5f6f8] border border-slate-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow"
             >
               <div className="relative aspect-[4/3] w-full overflow-hidden bg-neutral-100">
                 <Image
@@ -143,7 +143,7 @@ export default function ExploreRoomsSection() {
               </div>
               <div className="p-5 flex items-center justify-between">
                 <div>
-                  <h3 className="font-editorial text-xl text-[#0b162c] group-hover:text-[#f1b821] transition-colors">
+                  <h3 className="font-bold text-xl text-[#0b162c] group-hover:text-[#f1b821] transition-colors">
                     {design.title}
                   </h3>
                   <span className="text-xs text-[#5c677d] tracking-wide block mt-0.5">

@@ -141,9 +141,9 @@ export default function ExpertiseSection() {
               <Compass className="w-3.5 h-3.5 text-brand-gold" />
               <span>Disciplines &amp; Methodology</span>
             </div>
-            <h2 className="text-4xl md:text-6xl font-editorial font-normal tracking-tight text-brand-charcoal leading-[1.1]">
+            <h2 className="text-4xl md:text-6xl font-bold tracking-tight text-brand-charcoal leading-[1.1]">
               Architectural Mastery. <br />
-              <span className="italic font-editorial text-brand-charcoal">From Idea to Keys Handover.</span>
+              <span className="italic font-bold text-brand-charcoal">From Idea to Keys Handover.</span>
             </h2>
           </div>
           <div className="max-w-md">
@@ -193,7 +193,7 @@ export default function ExpertiseSection() {
                 {/* Content */}
                 <div className="p-6 flex flex-col flex-grow justify-between bg-white">
                   <div>
-                    <h3 className="text-xl font-editorial font-bold text-brand-charcoal mb-2 group-hover:text-brand-navy transition-colors">
+                    <h3 className="text-xl font-bold font-bold text-brand-charcoal mb-2 group-hover:text-brand-navy transition-colors">
                       {d.title}
                     </h3>
                     <p className="text-xs text-gray-600 font-light leading-relaxed mb-4">
@@ -230,7 +230,7 @@ export default function ExpertiseSection() {
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-gold/10 border border-brand-gold/20 text-brand-gold text-[10px] font-semibold tracking-[0.2em] uppercase mb-2">
                 <span>The 5-Step Protocol</span>
               </div>
-              <h3 className="text-3xl md:text-4xl font-editorial font-normal text-white">
+              <h3 className="text-3xl md:text-4xl font-bold text-white">
                 How Your Project Progresses
               </h3>
             </div>
@@ -285,7 +285,7 @@ export default function ExpertiseSection() {
                   </span>
                 </div>
                 
-                <h4 className="text-2xl md:text-3xl font-editorial text-white mb-4">
+                <h4 className="text-2xl md:text-3xl font-bold text-white mb-4">
                   {activeStep.title}
                 </h4>
                 
@@ -318,7 +318,7 @@ export default function ExpertiseSection() {
 
               {/* Right Side Visual Cue */}
               <div className="lg:col-span-5 flex flex-col justify-center bg-white/[0.02] border border-white/5 rounded-xl p-6 text-center">
-                <div className="text-6xl md:text-7xl font-editorial font-bold text-white/10 mb-2 select-none">
+                <div className="text-6xl md:text-7xl font-bold font-bold text-white/10 mb-2 select-none">
                   {activeStep.number}
                 </div>
                 <div className="text-xs uppercase tracking-[0.2em] text-brand-gold font-semibold mb-2">
