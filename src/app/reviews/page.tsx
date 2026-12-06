@@ -53,9 +53,10 @@ const REVIEWS = [
 
 export default function ReviewsPage() {
   return (
-    <div className="pt-24 pb-20 bg-[#f5f6f8] min-h-screen">
-      <div className="max-w-[1400px] mx-auto px-6 md:px-10">
-        <div className="py-12 border-b border-slate-200 text-center">
+    <div className="relative pt-24 pb-20 bg-gradient-to-b from-[#f5f6f8] via-[#eef2f7] to-[#f5f6f8] min-h-screen overflow-hidden">
+      <div className="absolute -top-24 left-1/4 w-96 h-96 bg-[#f1b821]/12 rounded-full blur-[120px] pointer-events-none" />
+      <div className="relative z-10 max-w-[1400px] mx-auto px-6 md:px-10">
+        <div className="py-12 border-b border-slate-200/80 text-center">
           <h1 className="text-4xl md:text-6xl font-bold text-[#0b162c]">
             Client experiences
           </h1>
@@ -65,7 +66,7 @@ export default function ReviewsPage() {
           {REVIEWS.map((rev) => (
             <div
               key={rev.name}
-              className="bg-white border border-slate-200 hover:border-[#f1b821] transition-all p-8 flex flex-col justify-between"
+              className="glass-card glass-shine rounded-3xl p-8 flex flex-col justify-between hover:-translate-y-1"
             >
               <div>
                 <div className="flex items-center space-x-1 mb-4 text-[#f1b821]">

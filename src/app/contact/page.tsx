@@ -60,9 +60,10 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="pt-24 pb-20 bg-[#f5f6f8] min-h-screen">
-      <div className="max-w-[1400px] mx-auto px-6 md:px-10">
-        <div className="py-12 border-b border-slate-200 flex flex-col md:flex-row md:items-end justify-between gap-6">
+    <div className="relative pt-24 pb-20 bg-gradient-to-b from-[#f5f6f8] via-[#eef2f7] to-[#f5f6f8] min-h-screen overflow-hidden">
+      <div className="absolute -top-20 right-1/4 w-96 h-96 bg-[#f1b821]/12 rounded-full blur-[120px] pointer-events-none" />
+      <div className="relative z-10 max-w-[1400px] mx-auto px-6 md:px-10">
+        <div className="py-12 border-b border-slate-200/80 flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div>
             <h1 className="text-4xl md:text-6xl font-bold text-[#0b162c]">
               Contact the studio
@@ -72,7 +73,7 @@ export default function ContactPage() {
           <div className="flex flex-wrap items-center gap-3">
             <a
               href="tel:+919631980881"
-              className="inline-flex items-center space-x-2 px-5 py-2.5 bg-[#0b162c] text-white text-xs uppercase tracking-wider font-semibold hover:bg-[#162442] transition-colors"
+              className="glass-shine inline-flex items-center space-x-2 px-6 py-3 bg-[#0b162c] text-white text-xs uppercase tracking-wider font-bold rounded-full hover:bg-[#162442] transition-all hover:scale-105 shadow-md"
             >
               <Phone className="w-3.5 h-3.5 text-[#f1b821]" />
               <span>Call Studio</span>
@@ -81,7 +82,7 @@ export default function ContactPage() {
               href="https://wa.me/919631980881"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center space-x-2 px-5 py-2.5 bg-[#25D366] text-white text-xs uppercase tracking-wider font-semibold hover:bg-[#20ba59] transition-colors"
+              className="glass-shine inline-flex items-center space-x-2 px-6 py-3 bg-[#25D366] text-white text-xs uppercase tracking-wider font-bold rounded-full hover:bg-[#20ba59] transition-all hover:scale-105 shadow-md"
             >
               <MessageSquare className="w-3.5 h-3.5" />
               <span>WhatsApp</span>
@@ -97,12 +98,12 @@ export default function ContactPage() {
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               {OFFICES.map((off) => (
-                <div key={off.city} className="p-6 bg-white border border-slate-200 hover:border-[#f1b821] transition-all">
+                <div key={off.city} className="glass-card glass-shine p-6 rounded-2xl hover:-translate-y-1">
                   <h3 className="font-bold text-xl text-[#0b162c] mb-2">{off.city}</h3>
                   <p className="text-xs text-[#5c677d] leading-relaxed mb-4">{off.address}</p>
                   <a
                     href={`tel:${off.phone.replace(/\s+/g, '')}`}
-                    className="text-xs font-semibold text-[#f1b821] hover:text-[#0b162c] block"
+                    className="text-xs font-bold text-[#c99a2c] hover:text-[#0b162c] block"
                   >
                     {off.phone}
                   </a>
@@ -112,7 +113,7 @@ export default function ContactPage() {
           </div>
 
           {/* Consultation Form */}
-          <div className="lg:col-span-5 bg-white border border-slate-200 p-8 shadow-sm">
+          <div className="lg:col-span-5 glass-card rounded-3xl p-8">
             <h2 className="font-bold text-2xl text-[#0b162c] mb-6">
               Request consultation
             </h2>
@@ -193,7 +194,7 @@ export default function ContactPage() {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full py-3 bg-[#0b162c] text-[#f1b821] text-xs uppercase tracking-widest font-bold hover:bg-[#162442] transition-colors disabled:opacity-50"
+                    className="glass-shine w-full py-3.5 bg-[#0b162c] text-[#f1b821] text-xs uppercase tracking-widest font-bold rounded-full hover:bg-[#162442] transition-all hover:scale-[1.02] shadow-md disabled:opacity-50"
                   >
                     {isSubmitting ? 'Submitting...' : 'Request Consultation'}
                   </button>

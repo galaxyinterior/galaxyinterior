@@ -162,14 +162,16 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {gallery.map((img, idx) => (
-              <div key={idx} className="relative aspect-[4/3] w-full overflow-hidden bg-neutral-200 border border-slate-200 shadow-sm">
-                <Image
-                  src={img}
-                  alt={`${project.title} photo ${idx + 1}`}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                  className="object-cover"
-                />
+              <div key={idx} className="glass-card glass-shine p-2.5 rounded-3xl">
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-neutral-200 rounded-2xl">
+                  <Image
+                    src={img}
+                    alt={`${project.title} photo ${idx + 1}`}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    className="object-cover"
+                  />
+                </div>
               </div>
             ))}
           </div>
@@ -178,7 +180,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         {/* Similar Projects */}
         <section>
           <div className="mb-8">
-            <span className="text-xs uppercase tracking-widest text-[#f1b821] font-bold block mb-2">
+            <span className="text-xs uppercase tracking-widest text-[#c99a2c] font-bold block mb-2">
               More Architecture
             </span>
             <h2 className="text-2xl md:text-4xl font-bold text-[#0b162c]">
@@ -187,8 +189,8 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {similarProjects.map((sim) => (
-              <Link key={sim.id} href={`/projects/${sim.id}`} className="group block">
-                <div className="relative aspect-[4/3] w-full overflow-hidden bg-neutral-100 border border-slate-200 shadow-sm">
+              <Link key={sim.id} href={`/projects/${sim.id}`} className="glass-card glass-shine group block p-3 rounded-3xl hover:-translate-y-1">
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-neutral-100 rounded-2xl">
                   <Image
                     src={sim.coverImage}
                     alt={sim.title}
@@ -197,8 +199,8 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                     className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                   />
                 </div>
-                <div className="pt-4">
-                  <h3 className="font-bold text-xl text-[#0b162c] group-hover:text-[#f1b821] transition-colors">
+                <div className="pt-4 px-1.5 pb-1">
+                  <h3 className="font-bold text-xl text-[#0b162c] group-hover:text-[#c99a2c] transition-colors">
                     {sim.title}
                   </h3>
                   <p className="text-xs text-[#5c677d] mt-1">{sim.location}</p>
@@ -209,14 +211,14 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         </section>
 
         {/* Action Bar */}
-        <section className="p-10 bg-[#0b162c] text-white flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xl">
+        <section className="glass-dark glass-shine p-10 rounded-3xl text-white flex flex-col sm:flex-row items-center justify-between gap-6">
           <div>
             <h2 className="font-bold text-2xl md:text-3xl text-white">Interested in a similar design?</h2>
-            <p className="text-xs text-white/70 mt-1">Consult with our studio for your residence</p>
+            <p className="text-xs text-white/75 mt-1">Consult with our studio for your residence</p>
           </div>
           <Link
             href="/#inquire"
-            className="px-8 py-3.5 bg-[#f1b821] text-[#0b162c] text-xs uppercase tracking-wider font-bold hover:bg-[#fcd34d] transition-colors shadow-md"
+            className="glass-shine px-8 py-3.5 bg-gradient-to-r from-[#f1b821] via-[#fcd34d] to-[#f1b821] text-[#0b162c] text-xs uppercase tracking-wider font-bold rounded-full hover:scale-105 transition-all shadow-md"
           >
             Get Similar Design
           </Link>

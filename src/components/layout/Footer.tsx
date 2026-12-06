@@ -34,8 +34,9 @@ export function Footer() {
   const email = settings?.email || 'contact@galaxyinteriorindia.com';
 
   return (
-    <footer className="bg-[#0b162c] text-[#f5f6f8] border-t border-white/10 font-sans">
-      <div className="max-w-[1400px] mx-auto px-6 md:px-10 pt-16 pb-12">
+    <footer className="relative bg-gradient-to-b from-[#0b162c] to-[#070f1f] text-[#f5f6f8] border-t border-white/15 font-sans overflow-hidden">
+      <div className="absolute -top-24 left-1/3 w-96 h-96 bg-[#f1b821]/8 rounded-full blur-[130px] pointer-events-none" />
+      <div className="relative z-10 max-w-[1400px] mx-auto px-6 md:px-10 pt-16 pb-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
           {/* Brand Profile */}
           <div className="lg:col-span-5 space-y-4">

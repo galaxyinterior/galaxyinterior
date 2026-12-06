@@ -15,10 +15,11 @@ export default function PricingCalculatorPage() {
     : calculateInteriorCost(area, packageTier);
 
   return (
-    <div className="pt-24 pb-20 bg-[#f5f6f8] min-h-screen">
-      <div className="max-w-[1200px] mx-auto px-6 md:px-10">
-        <div className="py-12 border-b border-slate-200 text-center">
-          <span className="text-xs uppercase tracking-widest text-[#f1b821] font-bold block mb-2">
+    <div className="relative pt-24 pb-20 bg-gradient-to-b from-[#f5f6f8] via-[#eef2f7] to-[#fdf8eb] min-h-screen overflow-hidden">
+      <div className="absolute -top-24 right-1/4 w-96 h-96 bg-[#f1b821]/14 rounded-full blur-[120px] pointer-events-none" />
+      <div className="relative z-10 max-w-[1200px] mx-auto px-6 md:px-10">
+        <div className="py-12 border-b border-slate-200/80 text-center">
+          <span className="text-xs uppercase tracking-widest text-[#c99a2c] font-bold block mb-2">
             Instant Area Estimator
           </span>
           <h1 className="text-4xl md:text-6xl font-bold text-[#0b162c]">
@@ -26,7 +27,7 @@ export default function PricingCalculatorPage() {
           </h1>
         </div>
 
-        <div className="bg-white border border-slate-200 p-6 sm:p-10 my-12 shadow-sm">
+        <div className="glass-card rounded-3xl p-6 sm:p-10 my-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <div className="lg:col-span-7 space-y-7">
               <div>
@@ -37,10 +38,10 @@ export default function PricingCalculatorPage() {
                   <button
                     type="button"
                     onClick={() => setProjectType('interior')}
-                    className={`py-3 px-4 text-sm font-semibold border text-center transition-colors ${
+                    className={`py-3 px-4 text-sm font-semibold rounded-2xl border text-center transition-all ${
                       projectType === 'interior'
-                        ? 'bg-[#0b162c] text-white border-[#0b162c]'
-                        : 'bg-[#f5f6f8] text-[#0b162c] border-slate-200 hover:border-[#0b162c]'
+                        ? 'bg-[#0b162c] text-white border-[#0b162c] shadow-sm'
+                        : 'bg-white/70 text-[#0b162c] border-slate-200 hover:border-[#0b162c]'
                     }`}
                   >
                     Interior Design
@@ -48,10 +49,10 @@ export default function PricingCalculatorPage() {
                   <button
                     type="button"
                     onClick={() => setProjectType('turnkey')}
-                    className={`py-3 px-4 text-sm font-semibold border text-center transition-colors ${
+                    className={`py-3 px-4 text-sm font-semibold rounded-2xl border text-center transition-all ${
                       projectType === 'turnkey'
-                        ? 'bg-[#0b162c] text-white border-[#0b162c]'
-                        : 'bg-[#f5f6f8] text-[#0b162c] border-slate-200 hover:border-[#0b162c]'
+                        ? 'bg-[#0b162c] text-white border-[#0b162c] shadow-sm'
+                        : 'bg-white/70 text-[#0b162c] border-slate-200 hover:border-[#0b162c]'
                     }`}
                   >
                     Home Construction
@@ -89,10 +90,10 @@ export default function PricingCalculatorPage() {
                       key={tier}
                       type="button"
                       onClick={() => setPackageTier(tier)}
-                      className={`py-2.5 px-3 text-xs uppercase tracking-wider font-semibold border text-center capitalize transition-colors ${
+                      className={`py-2.5 px-3 text-xs uppercase tracking-wider font-bold rounded-2xl border text-center capitalize transition-all ${
                         packageTier === tier
-                          ? 'bg-[#0b162c] text-[#f1b821] border-[#0b162c]'
-                          : 'bg-[#f5f6f8] text-[#0b162c] border-slate-200 hover:border-[#0b162c]'
+                          ? 'bg-[#0b162c] text-[#f1b821] border-[#0b162c] shadow-sm'
+                          : 'bg-white/70 text-[#0b162c] border-slate-200 hover:border-[#0b162c]'
                       }`}
                     >
                       {tier}
@@ -102,21 +103,21 @@ export default function PricingCalculatorPage() {
               </div>
             </div>
 
-            <div className="lg:col-span-5 bg-[#0b162c] text-white p-8 text-center space-y-4 shadow-xl">
+            <div className="lg:col-span-5 glass-dark glass-shine text-white p-8 rounded-3xl text-center space-y-4">
               <span className="text-xs uppercase tracking-widest text-[#f1b821] font-bold block">
                 Estimated Total
               </span>
-              <div className="text-3xl sm:text-4xl font-bold text-white">
+              <div className="text-3xl sm:text-4xl font-bold text-gold-gradient">
                 ₹{((estimate.minTotal + estimate.maxTotal) / 2).toLocaleString('en-IN', { maximumFractionDigits: 0 })}
               </div>
-              <p className="text-xs text-white/60 font-mono">
+              <p className="text-xs text-white/70 font-mono">
                 ₹{estimate.minTotal.toLocaleString('en-IN')} - ₹{estimate.maxTotal.toLocaleString('en-IN')}
               </p>
 
               <div className="pt-3">
                 <Link
                   href="/#inquire"
-                  className="inline-flex items-center justify-center space-x-2 w-full py-3.5 bg-[#f1b821] text-[#0b162c] text-xs uppercase tracking-widest font-bold hover:bg-[#fcd34d] transition-colors"
+                  className="glass-shine inline-flex items-center justify-center space-x-2 w-full py-3.5 bg-gradient-to-r from-[#f1b821] via-[#fcd34d] to-[#f1b821] text-[#0b162c] text-xs uppercase tracking-widest font-bold rounded-full transition-all shadow-[0_8px_25px_rgba(241,184,33,0.35)] hover:scale-105"
                 >
                   <span>Download Quotation</span>
                   <ArrowRight className="w-3.5 h-3.5" />

@@ -53,7 +53,7 @@ export default function DesignFacilitiesPage() {
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
             {DESIGN_DELIVERABLES.map((cat) => (
-              <div key={cat.name} className="group relative aspect-[4/3] overflow-hidden bg-neutral-200 border border-slate-200">
+              <div key={cat.name} className="glass-shine group relative aspect-[4/3] overflow-hidden bg-neutral-200 border border-white/40 rounded-2xl shadow-md hover:-translate-y-1 transition-all duration-500">
                 <Image
                   src={cat.img}
                   alt={cat.name}
@@ -61,9 +61,9 @@ export default function DesignFacilitiesPage() {
                   sizes="300px"
                   className="object-cover group-hover:scale-105 transition-transform duration-500"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-                <div className="absolute inset-0 p-4 flex items-end">
-                  <span className="font-bold text-base sm:text-lg text-white font-medium">{cat.name}</span>
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0b162c]/85 via-[#0b162c]/20 to-transparent" />
+                <div className="absolute inset-x-3 bottom-3 p-3 rounded-xl glass-dark">
+                  <span className="font-bold text-sm sm:text-base text-white">{cat.name}</span>
                 </div>
               </div>
             ))}
@@ -78,15 +78,15 @@ export default function DesignFacilitiesPage() {
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {TIMELINE.map((t) => (
-              <div key={t.step} className="p-6 bg-white border border-slate-200">
-                <span className="font-mono text-xs text-[#f1b821] font-bold block mb-2">{t.step}</span>
+              <div key={t.step} className="glass-card glass-shine rounded-2xl p-6 hover:-translate-y-1">
+                <span className="font-mono text-xs text-[#c99a2c] font-bold block mb-2">{t.step}</span>
                 <span className="text-sm font-medium text-[#0b162c] leading-snug block">{t.title}</span>
               </div>
             ))}
           </div>
         </section>
 
-        <section className="bg-white border border-slate-200">
+        <section className="glass-card rounded-2xl">
           <button
             onClick={() => setSpecsOpen(!specsOpen)}
             className="w-full p-6 flex items-center justify-between text-left"
@@ -97,7 +97,7 @@ export default function DesignFacilitiesPage() {
             <ChevronDown className={`w-5 h-5 text-[#5c677d] transition-transform ${specsOpen ? 'rotate-180' : ''}`} />
           </button>
           {specsOpen && (
-            <div className="px-6 pb-6 pt-2 border-t border-slate-200 text-xs text-[#5c677d] space-y-2">
+            <div className="px-6 pb-6 pt-2 border-t border-slate-200/80 text-xs text-[#5c677d] space-y-2">
               <p>• Floor Plans: Dimensioned layouts with Vastu quadrant alignments.</p>
               <p>• 3D Renders: High-resolution daylight and twilight lighting simulations.</p>
               <p>• Engineering: Structural column-beam grid, electrical conduit, and plumbing riser diagrams.</p>
@@ -105,7 +105,7 @@ export default function DesignFacilitiesPage() {
           )}
         </section>
 
-        <section className="p-10 bg-[#0b162c] text-white rounded-3xl flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xl">
+        <section className="glass-dark glass-shine p-10 text-white rounded-3xl flex flex-col sm:flex-row items-center justify-between gap-6">
           <div>
             <h2 className="font-bold text-2xl md:text-3xl text-white">Ready for 3D blueprints?</h2>
             <p className="text-sm text-white/80 mt-1">Get custom floor plans and renders</p>

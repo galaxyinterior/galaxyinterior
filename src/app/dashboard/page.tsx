@@ -30,7 +30,7 @@ export default function DashboardPage() {
     <div className="max-w-7xl mx-auto px-4 py-8 space-y-12">
       
       {/* Welcome Section */}
-      <section className="bg-[#0b162c] p-8 md:p-10 text-white relative overflow-hidden border border-white/10">
+      <section className="glass-dark glass-shine rounded-3xl p-8 md:p-10 text-white relative overflow-hidden">
         <div className="relative z-10">
           <span className="text-xs uppercase tracking-widest text-[#f1b821] font-semibold block mb-2">
             Client Portal
@@ -38,7 +38,7 @@ export default function DashboardPage() {
           <h1 className="text-3xl md:text-5xl font-bold mb-2 text-white">
             Welcome back, {profile?.name?.split(' ')[0] || 'Client'}
           </h1>
-          <p className="text-xs text-white/70 max-w-xl">
+          <p className="text-xs text-white/75 max-w-xl">
             Live architectural milestones and project documentation.
           </p>
         </div>
@@ -47,7 +47,7 @@ export default function DashboardPage() {
       {/* Stats Grid */}
       <section className="grid grid-cols-2 md:grid-cols-4 gap-6">
         {stats.map((stat, i) => (
-          <div key={i} className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm hover:shadow-md transition-shadow">
+          <div key={i} className="glass-card glass-shine rounded-2xl p-6 hover:-translate-y-1">
             <div className={`${stat.bg} ${stat.color} w-12 h-12 rounded-xl flex items-center justify-center mb-4`}>
               <stat.icon size={24} />
             </div>

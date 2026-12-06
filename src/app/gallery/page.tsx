@@ -92,12 +92,13 @@ export default function GalleryPage() {
   const currentLightboxItem = activeLightboxIndex !== null ? filtered[activeLightboxIndex] : null;
 
   return (
-    <div className="pt-24 pb-20 bg-[#f5f6f8] min-h-screen">
-      <div className="max-w-[1400px] mx-auto px-6 md:px-10">
+    <div className="relative pt-24 pb-20 bg-gradient-to-b from-[#f5f6f8] via-[#eef2f7] to-[#f5f6f8] min-h-screen overflow-hidden">
+      <div className="absolute -top-24 right-1/4 w-96 h-96 bg-[#f1b821]/12 rounded-full blur-[120px] pointer-events-none" />
+      <div className="relative z-10 max-w-[1400px] mx-auto px-6 md:px-10">
         {/* Header */}
-        <div className="py-12 border-b border-slate-200 flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div className="py-12 border-b border-slate-200/80 flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div>
-            <span className="text-xs uppercase tracking-widest text-[#f1b821] font-bold block mb-2">
+            <span className="text-xs uppercase tracking-widest text-[#c99a2c] font-bold block mb-2">
               Inspiration Gallery
             </span>
             <h1 className="text-4xl md:text-6xl font-bold text-[#0b162c]">
@@ -111,10 +112,10 @@ export default function GalleryPage() {
               <button
                 key={f.id}
                 onClick={() => setActiveFilter(f.id)}
-                className={`px-4 py-2 text-xs uppercase tracking-wider font-semibold border transition-colors whitespace-nowrap ${
+                className={`glass-shine px-4 py-2 text-xs uppercase tracking-wider font-semibold rounded-full border transition-all whitespace-nowrap ${
                   activeFilter === f.id
-                    ? 'bg-[#0b162c] text-[#f1b821] border-[#0b162c]'
-                    : 'bg-white text-[#5c677d] border-slate-200 hover:border-[#0b162c]'
+                    ? 'bg-[#0b162c] text-[#f1b821] border-[#0b162c] shadow-sm'
+                    : 'glass-card text-[#5c677d] hover:text-[#0b162c]'
                 }`}
               >
                 {f.label}
@@ -129,9 +130,9 @@ export default function GalleryPage() {
             <div
               key={`${item.id}-${index}`}
               onClick={() => openLightbox(index)}
-              className="group cursor-pointer bg-white border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition-shadow"
+              className="glass-card glass-shine group cursor-pointer rounded-3xl overflow-hidden hover:-translate-y-1 p-3"
             >
-              <div className="relative aspect-[4/3] w-full overflow-hidden bg-neutral-100">
+              <div className="relative aspect-[4/3] w-full overflow-hidden bg-neutral-100 rounded-2xl">
                 <Image
                   src={item.image}
                   alt={item.title}
@@ -140,11 +141,11 @@ export default function GalleryPage() {
                   className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 />
               </div>
-              <div className="p-4 flex items-center justify-between">
-                <span className="font-bold text-lg text-[#0b162c] truncate pr-2 group-hover:text-[#f1b821] transition-colors">
+              <div className="pt-4 px-2 pb-1 flex items-center justify-between">
+                <span className="font-bold text-lg text-[#0b162c] truncate pr-2 group-hover:text-[#c99a2c] transition-colors">
                   {item.title}
                 </span>
-                <span className="text-xs uppercase tracking-widest text-[#f1b821] font-bold shrink-0">
+                <span className="text-[11px] uppercase tracking-widest text-[#0b162c] bg-[#f1b821]/20 px-2.5 py-1 rounded-full font-bold shrink-0">
                   Enquire
                 </span>
               </div>

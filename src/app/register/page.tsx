@@ -87,8 +87,10 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4 py-20">
-      <div className="max-w-md w-full bg-white rounded-2xl shadow-xl p-8">
+    <div className="relative min-h-screen flex items-center justify-center bg-gradient-to-br from-[#eef2f7] via-[#f5f6f8] to-[#fdf8eb] px-4 py-20 overflow-hidden">
+      <div className="absolute -top-24 -left-24 w-96 h-96 bg-[#f1b821]/15 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute -bottom-24 -right-24 w-96 h-96 bg-[#0b162c]/12 rounded-full blur-[120px] pointer-events-none" />
+      <div className="relative z-10 max-w-md w-full glass-card rounded-3xl p-8">
         <div className="flex flex-col items-center mb-8">
           <div className="w-16 h-16 bg-brand-navy text-brand-yellow rounded-full flex items-center justify-center mb-4">
             <UserPlus size={32} />
