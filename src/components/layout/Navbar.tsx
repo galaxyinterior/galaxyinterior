@@ -63,8 +63,8 @@ export function Navbar() {
     <header 
       className={`fixed top-0 left-0 right-0 w-full z-50 transition-all duration-300 ${
         scrolled 
-          ? 'bg-[#0b162c]/95 backdrop-blur-md border-b border-white/10 shadow-lg py-3.5 text-white' 
-          : 'bg-[#0b162c]/90 backdrop-blur-sm border-b border-white/10 py-4 md:py-5 text-white'
+          ? 'bg-[#0b162c]/80 backdrop-blur-xl border-b border-white/15 shadow-[0_12px_35px_-10px_rgba(4,9,20,0.65)] py-3.5 text-white' 
+          : 'bg-[#0b162c]/72 backdrop-blur-lg border-b border-white/10 shadow-[0_4px_24px_-6px_rgba(4,9,20,0.35)] py-4 md:py-5 text-white'
       }`}
     >
       <div className="max-w-[1400px] mx-auto px-6 md:px-10 flex items-center justify-between">
@@ -93,7 +93,7 @@ export function Navbar() {
 
             {/* Nested Mega Menu for Projects */}
             {projectsOpen && (
-              <div className="absolute top-full -left-6 w-[560px] bg-[#0b162c] border border-white/15 shadow-2xl p-5 rounded-2xl transition-all text-white">
+              <div className="absolute top-full -left-6 w-[560px] glass-dark p-5 rounded-2xl transition-all text-white">
                 <div className="grid grid-cols-2 gap-6">
                   {/* Option 1: Interior */}
                   <div className="space-y-3">
@@ -210,13 +210,13 @@ export function Navbar() {
 
             {/* Visual Thumbnail Menu */}
             {servicesOpen && (
-              <div className="absolute top-full -left-6 w-[560px] bg-[#0b162c] border border-white/15 shadow-2xl p-4 rounded-2xl grid grid-cols-2 gap-3 transition-all text-white">
+              <div className="absolute top-full -left-6 w-[560px] glass-dark p-4 rounded-2xl grid grid-cols-2 gap-3 transition-all text-white">
                 {SERVICE_ITEMS.map((item) => (
                   <Link
                     key={item.link}
                     href={item.link}
                     onClick={() => setServicesOpen(false)}
-                    className="flex items-center space-x-3.5 p-2.5 hover:bg-white/5 transition-colors group"
+                    className="flex items-center space-x-3.5 p-2.5 rounded-xl hover:bg-white/10 transition-all group glass-shine"
                   >
                     <div className="relative w-16 h-12 bg-white/5 overflow-hidden shrink-0 border border-white/10">
                       <Image
@@ -264,14 +264,14 @@ export function Navbar() {
         <div className="hidden lg:flex items-center space-x-5">
           <Link
             href="/#inquire"
-            className="px-6 py-2.5 text-xs uppercase tracking-wider font-bold text-[#0b162c] bg-[#f1b821] hover:bg-[#fcd34d] rounded-full transition-all shadow-sm hover:shadow-md"
+            className="glass-shine px-6 py-2.5 text-xs uppercase tracking-wider font-bold text-[#0b162c] bg-gradient-to-r from-[#f1b821] via-[#fcd34d] to-[#f1b821] hover:shadow-[0_0_24px_rgba(241,184,33,0.5)] rounded-full transition-all hover:scale-105"
           >
             Get a Quote
           </Link>
 
           <Link
             href={user ? "/dashboard" : "/login"}
-            className="w-10 h-10 border border-white/20 rounded-full flex items-center justify-center text-white hover:border-[#f1b821] hover:text-[#f1b821] transition-colors"
+            className="w-10 h-10 glass-pill rounded-full flex items-center justify-center text-white hover:border-[#f1b821] hover:text-[#f1b821] transition-all hover:scale-105"
             title={user ? "Dashboard" : "Client Portal"}
           >
             <User className="w-4 h-4" />

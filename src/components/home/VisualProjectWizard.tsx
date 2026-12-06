@@ -100,10 +100,11 @@ export default function VisualProjectWizard() {
   };
 
   return (
-    <section id="inquire" className="py-20 md:py-28 bg-[#f5f6f8] border-t border-slate-200">
-      <div className="max-w-[1000px] mx-auto px-6 md:px-10">
+    <section id="inquire" className="relative py-20 md:py-28 bg-gradient-to-b from-[#f5f6f8] via-[#eef2f7] to-[#e9eef6] border-t border-slate-200/80 overflow-hidden">
+      <div className="absolute -top-24 right-1/4 w-96 h-96 bg-[#f1b821]/12 rounded-full blur-[120px] pointer-events-none" />
+      <div className="relative z-10 max-w-[1000px] mx-auto px-6 md:px-10">
         <div className="text-center mb-10">
-          <span className="text-xs uppercase tracking-widest text-[#f1b821] font-bold block mb-2">
+          <span className="text-xs uppercase tracking-widest text-[#c99a2c] font-bold block mb-2">
             Get Started
           </span>
           <h2 className="text-3xl md:text-5xl font-bold text-[#0b162c]">
@@ -112,8 +113,8 @@ export default function VisualProjectWizard() {
         </div>
 
         {submitted ? (
-          <div className="bg-white border border-slate-200 rounded-3xl p-12 text-center space-y-4 shadow-sm">
-            <div className="w-12 h-12 bg-[#0b162c] text-[#f1b821] rounded-full flex items-center justify-center mx-auto mb-2">
+          <div className="glass-card rounded-3xl p-12 text-center space-y-4">
+            <div className="w-12 h-12 bg-[#0b162c] text-[#f1b821] rounded-full flex items-center justify-center mx-auto mb-2 shadow-[0_0_20px_rgba(241,184,33,0.3)]">
               <Check className="w-6 h-6" />
             </div>
             <h3 className="font-bold text-3xl text-[#0b162c]">Consultation Requested</h3>
@@ -122,7 +123,7 @@ export default function VisualProjectWizard() {
             </p>
           </div>
         ) : (
-          <div className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-10 shadow-md">
+          <div className="glass-card rounded-3xl p-6 sm:p-10">
             {/* Step Progress Bar */}
             <div className="flex items-center justify-between mb-8 pb-4 border-b border-slate-200 text-xs font-mono">
               <span className="text-[#f1b821] font-bold">STEP 0{step} / 06</span>
@@ -145,7 +146,7 @@ export default function VisualProjectWizard() {
                       key={pt.id}
                       type="button"
                       onClick={() => setProjectType(pt.id)}
-                      className={`relative aspect-[4/3] overflow-hidden rounded-2xl border text-left transition-all ${
+                      className={`glass-shine relative aspect-[4/3] overflow-hidden rounded-2xl border text-left transition-all ${
                         projectType === pt.id
                           ? 'border-[#f1b821] ring-2 ring-[#f1b821]'
                           : 'border-slate-200 hover:border-[#0b162c]'
@@ -387,7 +388,7 @@ export default function VisualProjectWizard() {
                 <button
                   type="button"
                   onClick={() => setStep(step + 1)}
-                  className="inline-flex items-center space-x-2 px-8 py-3 bg-[#0b162c] text-white text-xs uppercase tracking-widest font-bold hover:bg-[#162442] rounded-full transition-all hover:scale-105 shadow-sm"
+                  className="glass-shine inline-flex items-center space-x-2 px-8 py-3 bg-[#0b162c] text-white text-xs uppercase tracking-widest font-bold hover:bg-[#162442] rounded-full transition-all hover:scale-105 shadow-[0_10px_25px_-6px_rgba(11,22,44,0.45)]"
                 >
                   <span>Continue</span>
                   <ArrowRight className="w-3.5 h-3.5 text-[#f1b821]" />
@@ -397,7 +398,7 @@ export default function VisualProjectWizard() {
                   type="button"
                   onClick={handleSubmit}
                   disabled={isSubmitting}
-                  className="inline-flex items-center space-x-2 px-9 py-3.5 bg-[#f1b821] text-[#0b162c] text-xs uppercase tracking-widest font-bold hover:bg-[#fcd34d] rounded-full transition-all disabled:opacity-50 shadow-md hover:scale-105"
+                  className="glass-shine inline-flex items-center space-x-2 px-9 py-3.5 bg-gradient-to-r from-[#f1b821] via-[#fcd34d] to-[#f1b821] text-[#0b162c] text-xs uppercase tracking-widest font-bold rounded-full transition-all disabled:opacity-50 shadow-[0_10px_28px_rgba(241,184,33,0.4)] hover:scale-105"
                 >
                   {isSubmitting ? (
                     <>

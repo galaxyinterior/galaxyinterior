@@ -39,10 +39,10 @@ export default function FeaturedProjectsSection() {
               <button
                 key={cat.id}
                 onClick={() => setFilter(cat.id)}
-                className={`px-4 py-2 text-xs uppercase tracking-wider font-bold rounded-full border transition-all ${
+                className={`glass-shine px-4 py-2 text-xs uppercase tracking-wider font-bold rounded-full border transition-all ${
                   filter === cat.id
-                    ? 'bg-[#0b162c] text-white border-[#0b162c] shadow-sm'
-                    : 'bg-white text-[#5c677d] border-slate-200 hover:border-[#0b162c]'
+                    ? 'bg-[#0b162c] text-[#f1b821] border-[#0b162c] shadow-[0_8px_20px_-6px_rgba(11,22,44,0.4)]'
+                    : 'glass-card text-[#5c677d] hover:text-[#0b162c]'
                 }`}
               >
                 {cat.label}
@@ -57,9 +57,9 @@ export default function FeaturedProjectsSection() {
             <Link
               key={project.id}
               href={`/projects/${project.id}`}
-              className="group block"
+              className="glass-card glass-shine group block p-3.5 rounded-3xl hover:-translate-y-1"
             >
-              <div className="relative aspect-[4/3] w-full overflow-hidden bg-neutral-100 border border-slate-200 rounded-2xl shadow-sm">
+              <div className="relative aspect-[4/3] w-full overflow-hidden bg-neutral-100 rounded-2xl">
                 <Image
                   src={project.coverImage}
                   alt={project.title}
@@ -68,16 +68,16 @@ export default function FeaturedProjectsSection() {
                   className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 />
               </div>
-              <div className="pt-4 flex items-baseline justify-between">
+              <div className="pt-4 px-1.5 pb-1 flex items-baseline justify-between">
                 <div>
-                  <h3 className="font-bold text-2xl text-[#0b162c] group-hover:text-[#f1b821] transition-colors">
+                  <h3 className="font-bold text-xl text-[#0b162c] group-hover:text-[#c99a2c] transition-colors">
                     {project.title}
                   </h3>
                   <p className="text-xs text-[#5c677d] tracking-wide mt-1">
                     {project.location}
                   </p>
                 </div>
-                <span className="text-xs uppercase tracking-widest text-[#f1b821] font-bold shrink-0 ml-3">
+                <span className="text-[11px] uppercase tracking-widest text-[#0b162c] bg-[#f1b821]/20 px-2.5 py-1 rounded-full font-bold shrink-0 ml-3">
                   {project.categoryLabel.split(' ')[0]}
                 </span>
               </div>
@@ -88,7 +88,7 @@ export default function FeaturedProjectsSection() {
         <div className="mt-14 text-center">
           <Link
             href="/projects"
-            className="inline-flex items-center space-x-2 px-8 py-3.5 border border-[#0b162c] text-xs uppercase tracking-widest font-bold text-[#0b162c] hover:bg-[#0b162c] hover:text-white rounded-full transition-all hover:scale-105"
+            className="glass-shine glass-card inline-flex items-center space-x-2 px-8 py-3.5 text-xs uppercase tracking-widest font-bold text-[#0b162c] hover:bg-[#0b162c] hover:text-white rounded-full transition-all hover:scale-105"
           >
             <span>View All Projects</span>
             <ArrowRight className="w-4 h-4 text-[#f1b821]" />

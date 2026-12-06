@@ -39,10 +39,14 @@ const PLANNING_TILES = [
 
 export default function PlanningSection() {
   return (
-    <section className="py-20 md:py-28 bg-[#f5f6f8]">
-      <div className="max-w-[1400px] mx-auto px-6 md:px-10">
+    <section className="relative py-20 md:py-28 bg-gradient-to-b from-[#f5f6f8] via-[#eef2f7] to-[#f5f6f8] overflow-hidden">
+      {/* Subtle Ambient Color Glows */}
+      <div className="absolute -top-24 -left-24 w-96 h-96 bg-[#f1b821]/10 rounded-full blur-[110px] pointer-events-none" />
+      <div className="absolute -bottom-24 -right-24 w-96 h-96 bg-[#0b162c]/10 rounded-full blur-[110px] pointer-events-none" />
+
+      <div className="relative z-10 max-w-[1400px] mx-auto px-6 md:px-10">
         <div className="mb-10 md:mb-14">
-          <span className="text-xs uppercase tracking-widest text-[#f1b821] font-bold block mb-2">
+          <span className="text-xs uppercase tracking-widest text-[#c99a2c] font-bold block mb-2">
             Practice Disciplines
           </span>
           <h2 className="text-3xl md:text-5xl font-bold text-[#0b162c]">
@@ -55,7 +59,7 @@ export default function PlanningSection() {
             <Link
               key={tile.title}
               href={tile.href}
-              className="group relative block aspect-[4/3] overflow-hidden bg-neutral-900 border border-slate-200 rounded-2xl shadow-sm hover:shadow-lg transition-all"
+              className="glass-shine group relative block aspect-[4/3] overflow-hidden bg-[#0b162c] border border-white/40 rounded-2xl shadow-[0_14px_35px_-10px_rgba(11,22,44,0.22)] hover:shadow-[0_24px_50px_-12px_rgba(11,22,44,0.35),0_0_25px_-5px_rgba(241,184,33,0.3)] hover:border-[#f1b821]/60 hover:-translate-y-1 transition-all duration-500"
             >
               <Image
                 src={tile.image}
@@ -66,11 +70,11 @@ export default function PlanningSection() {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0b162c]/90 via-[#0b162c]/30 to-transparent transition-opacity group-hover:opacity-95" />
 
-              <div className="absolute inset-0 p-6 md:p-8 flex items-end justify-between">
-                <span className="text-xl md:text-2xl font-bold text-white tracking-wide group-hover:text-[#f1b821] transition-colors">
+              <div className="absolute inset-x-4 bottom-4 p-4 rounded-xl glass-dark flex items-center justify-between">
+                <span className="text-lg md:text-xl font-bold text-white tracking-wide group-hover:text-[#f1b821] transition-colors">
                   {tile.title}
                 </span>
-                <div className="w-10 h-10 border border-white/30 rounded-full flex items-center justify-center text-white transition-all group-hover:bg-[#f1b821] group-hover:text-[#0b162c] group-hover:border-[#f1b821]">
+                <div className="w-10 h-10 glass-pill rounded-full flex items-center justify-center text-white transition-all group-hover:bg-[#f1b821] group-hover:text-[#0b162c] group-hover:border-[#f1b821] group-hover:scale-110">
                   <ArrowUpRight className="w-4 h-4" />
                 </div>
               </div>

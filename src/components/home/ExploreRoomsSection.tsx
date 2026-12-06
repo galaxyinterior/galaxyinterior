@@ -86,11 +86,12 @@ export default function ExploreRoomsSection() {
   const current = ROOM_CATEGORIES.find((c) => c.id === activeCategory) || ROOM_CATEGORIES[0];
 
   return (
-    <section className="py-20 md:py-28 bg-white border-y border-slate-200">
-      <div className="max-w-[1400px] mx-auto px-6 md:px-10">
+    <section className="relative py-20 md:py-28 bg-gradient-to-b from-white via-[#f8fafc] to-[#f1f5f9] border-y border-slate-200/80 overflow-hidden">
+      <div className="absolute top-12 right-12 w-80 h-80 bg-[#f1b821]/10 rounded-full blur-[120px] pointer-events-none" />
+      <div className="relative z-10 max-w-[1400px] mx-auto px-6 md:px-10">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 md:mb-12 gap-6">
           <div>
-            <span className="text-xs uppercase tracking-widest text-[#f1b821] font-bold block mb-2">
+            <span className="text-xs uppercase tracking-widest text-[#c99a2c] font-bold block mb-2">
               Room Inspirations
             </span>
             <h2 className="text-3xl md:text-5xl font-bold text-[#0b162c]">
@@ -100,7 +101,7 @@ export default function ExploreRoomsSection() {
 
           <Link
             href="/gallery"
-            className="inline-flex items-center space-x-2 text-xs uppercase tracking-widest font-bold text-[#f1b821] hover:text-[#0b162c] transition-colors"
+            className="inline-flex items-center space-x-2 text-xs uppercase tracking-widest font-bold text-[#c99a2c] hover:text-[#0b162c] transition-colors"
           >
             <span>View All Rooms</span>
             <ArrowRight className="w-4 h-4" />
@@ -108,15 +109,15 @@ export default function ExploreRoomsSection() {
         </div>
 
         {/* Room Category Tabs */}
-        <div className="flex items-center space-x-2 overflow-x-auto pb-4 scrollbar-none border-b border-slate-200 mb-10">
+        <div className="flex items-center space-x-2 overflow-x-auto pb-4 scrollbar-none border-b border-slate-200/80 mb-10">
           {ROOM_CATEGORIES.map((cat) => (
             <button
               key={cat.id}
               onClick={() => setActiveCategory(cat.id)}
-              className={`px-5 py-2 text-sm whitespace-nowrap rounded-full transition-all font-semibold ${
+              className={`glass-shine px-5 py-2 text-sm whitespace-nowrap rounded-full transition-all font-semibold ${
                 activeCategory === cat.id
-                  ? 'bg-[#0b162c] text-white shadow-sm'
-                  : 'bg-white text-[#5c677d] border border-slate-200 hover:text-[#0b162c] hover:border-[#0b162c]'
+                  ? 'bg-[#0b162c] text-[#f1b821] shadow-[0_8px_20px_-6px_rgba(11,22,44,0.4)]'
+                  : 'glass-card text-[#5c677d] hover:text-[#0b162c]'
               }`}
             >
               {cat.name}
@@ -130,7 +131,7 @@ export default function ExploreRoomsSection() {
             <Link
               key={design.title}
               href={`/gallery?room=${activeCategory}`}
-              className="group block bg-[#f5f6f8] border border-slate-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow"
+              className="glass-card glass-shine group block rounded-2xl overflow-hidden hover:-translate-y-1"
             >
               <div className="relative aspect-[4/3] w-full overflow-hidden bg-neutral-100">
                 <Image

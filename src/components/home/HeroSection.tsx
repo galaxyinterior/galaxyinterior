@@ -82,28 +82,29 @@ export default function HeroSection() {
             sizes="100vw"
             className="object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0b162c]/90 via-[#0b162c]/40 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0b162c]/92 via-[#0b162c]/35 to-[#0b162c]/20" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,rgba(241,184,33,0.14),transparent_55%)] pointer-events-none" />
         </div>
       ))}
 
       {/* Hero Content */}
       <div className="relative z-20 h-full max-w-[1400px] mx-auto px-6 md:px-10 flex flex-col justify-end pb-16 md:pb-24">
         <div className="max-w-2xl space-y-6">
-          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-[1.08] tracking-tight">
+          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-[1.08] tracking-tight drop-shadow-[0_4px_24px_rgba(0,0,0,0.45)]">
             Spaces You&apos;ll Love Living In.
           </h1>
 
           <div className="flex flex-wrap items-center gap-4 pt-2">
             <Link
               href="/gallery"
-              className="px-8 py-3.5 bg-[#f1b821] text-[#0b162c] text-xs uppercase tracking-widest font-bold hover:bg-[#fcd34d] rounded-full transition-all shadow-md hover:scale-105"
+              className="glass-shine px-8 py-3.5 bg-gradient-to-r from-[#f1b821] via-[#fcd34d] to-[#f1b821] text-[#0b162c] text-xs uppercase tracking-widest font-bold rounded-full transition-all shadow-[0_10px_30px_rgba(241,184,33,0.35)] hover:shadow-[0_14px_38px_rgba(241,184,33,0.55)] hover:scale-105"
             >
               Explore Designs
             </Link>
 
             <Link
               href="/#inquire"
-              className="px-8 py-3.5 bg-transparent border border-white/40 text-white text-xs uppercase tracking-widest font-semibold hover:bg-white hover:text-[#0b162c] rounded-full transition-all hover:scale-105"
+              className="glass-shine glass-pill px-8 py-3.5 text-white text-xs uppercase tracking-widest font-semibold hover:bg-white hover:text-[#0b162c] rounded-full transition-all hover:scale-105"
             >
               Get a Quote
             </Link>
@@ -112,23 +113,23 @@ export default function HeroSection() {
 
         {/* Slide Controls */}
         {slides.length > 1 && (
-          <div className="absolute bottom-16 right-24 md:right-28 flex items-center space-x-3 text-white/80">
+          <div className="absolute bottom-16 right-24 md:right-28 flex items-center space-x-3 text-white/90 glass-dark px-3.5 py-2 rounded-full">
             <button
               onClick={prevSlide}
               aria-label="Previous slide"
-              className="w-10 h-10 border border-white/20 rounded-full flex items-center justify-center hover:bg-white/10 transition-colors"
+              className="w-9 h-9 glass-pill rounded-full flex items-center justify-center hover:bg-[#f1b821] hover:text-[#0b162c] transition-all"
             >
-              <ChevronLeft className="w-5 h-5" />
+              <ChevronLeft className="w-4 h-4" />
             </button>
-            <span className="text-xs tracking-widest font-mono text-white/90">
+            <span className="text-xs tracking-widest font-mono text-white/95 px-1">
               0{currentSlide + 1} / 0{slides.length}
             </span>
             <button
               onClick={nextSlide}
               aria-label="Next slide"
-              className="w-10 h-10 border border-white/20 rounded-full flex items-center justify-center hover:bg-white/10 transition-colors"
+              className="w-9 h-9 glass-pill rounded-full flex items-center justify-center hover:bg-[#f1b821] hover:text-[#0b162c] transition-all"
             >
-              <ChevronRight className="w-5 h-5" />
+              <ChevronRight className="w-4 h-4" />
             </button>
           </div>
         )}

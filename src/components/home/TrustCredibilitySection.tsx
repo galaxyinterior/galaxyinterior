@@ -32,16 +32,17 @@ const METRICS = [
 
 export default function TrustCredibilitySection() {
   return (
-    <section className="py-20 md:py-28 bg-white border-t border-slate-200">
-      <div className="max-w-[1400px] mx-auto px-6 md:px-10">
+    <section className="relative py-20 md:py-28 bg-gradient-to-b from-white via-[#f8fafc] to-white border-t border-slate-200/80 overflow-hidden">
+      <div className="absolute -bottom-24 left-1/3 w-96 h-96 bg-[#f1b821]/10 rounded-full blur-[120px] pointer-events-none" />
+      <div className="relative z-10 max-w-[1400px] mx-auto px-6 md:px-10">
         {/* Verified Metrics */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 pb-16 border-b border-slate-200">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 pb-16 border-b border-slate-200/80">
           {METRICS.map((metric) => (
-            <div key={metric.label} className="text-center">
+            <div key={metric.label} className="glass-card glass-shine rounded-2xl p-6 text-center hover:-translate-y-1">
               <span className="block font-bold text-4xl sm:text-5xl md:text-6xl text-[#0b162c]">
                 {metric.value}
               </span>
-              <span className="text-xs uppercase tracking-widest text-[#f1b821] font-bold mt-2 block">
+              <span className="text-xs uppercase tracking-widest text-[#c99a2c] font-bold mt-2 block">
                 {metric.label}
               </span>
             </div>
@@ -49,9 +50,9 @@ export default function TrustCredibilitySection() {
         </div>
 
         {/* Customer Review Excerpts */}
-        <div className="pt-16 pb-16 border-b border-slate-200">
+        <div className="pt-16 pb-16 border-b border-slate-200/80">
           <div className="text-center mb-12">
-            <span className="text-xs uppercase tracking-widest text-[#f1b821] font-bold block mb-2">
+            <span className="text-xs uppercase tracking-widest text-[#c99a2c] font-bold block mb-2">
               Verified Testimonials
             </span>
             <h2 className="text-3xl md:text-5xl font-bold text-[#0b162c]">
@@ -63,7 +64,7 @@ export default function TrustCredibilitySection() {
             {REVIEWS.map((rev) => (
               <div
                 key={rev.author}
-                className="p-8 bg-[#f5f6f8] border border-slate-200 flex flex-col justify-between shadow-sm"
+                className="glass-card glass-shine p-8 rounded-3xl flex flex-col justify-between hover:-translate-y-1"
               >
                 <div>
                   <div className="flex items-center space-x-1 mb-4 text-[#f1b821]">

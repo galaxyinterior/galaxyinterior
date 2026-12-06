@@ -15,10 +15,13 @@ export default function CostEstimatorSection() {
     : calculateInteriorCost(area, packageTier);
 
   return (
-    <section className="py-20 md:py-28 bg-[#f5f6f8] border-t border-slate-200">
-      <div className="max-w-[1200px] mx-auto px-6 md:px-10">
+    <section className="relative py-20 md:py-28 bg-gradient-to-br from-[#eef2f7] via-[#f5f6f8] to-[#fdf8eb] border-t border-slate-200/80 overflow-hidden">
+      <div className="absolute top-10 left-10 w-80 h-80 bg-[#f1b821]/15 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute bottom-10 right-10 w-80 h-80 bg-[#0b162c]/10 rounded-full blur-[120px] pointer-events-none" />
+
+      <div className="relative z-10 max-w-[1200px] mx-auto px-6 md:px-10">
         <div className="text-center mb-12">
-          <span className="text-xs uppercase tracking-widest text-[#f1b821] font-bold block mb-2">
+          <span className="text-xs uppercase tracking-widest text-[#c99a2c] font-bold block mb-2">
             Instant Estimate
           </span>
           <h2 className="text-3xl md:text-5xl font-bold text-[#0b162c]">
@@ -26,7 +29,7 @@ export default function CostEstimatorSection() {
           </h2>
         </div>
 
-        <div className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-10 md:p-12 shadow-sm">
+        <div className="glass-card rounded-3xl p-6 sm:p-10 md:p-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             {/* Options */}
             <div className="lg:col-span-7 space-y-7">
@@ -107,21 +110,21 @@ export default function CostEstimatorSection() {
             </div>
 
             {/* Prominent Estimated Price Card */}
-            <div className="lg:col-span-5 bg-[#0b162c] text-white p-8 rounded-3xl text-center space-y-4 shadow-xl">
+            <div className="lg:col-span-5 glass-dark glass-shine text-white p-8 rounded-3xl text-center space-y-4">
               <span className="text-xs uppercase tracking-widest text-[#f1b821] font-bold block">
                 Estimated Investment
               </span>
-              <div className="text-3xl sm:text-4xl font-bold text-white">
+              <div className="text-3xl sm:text-4xl font-bold text-gold-gradient">
                 ₹{((estimate.minTotal + estimate.maxTotal) / 2).toLocaleString('en-IN', { maximumFractionDigits: 0 })}
               </div>
-              <p className="text-xs text-white/60 font-mono">
+              <p className="text-xs text-white/70 font-mono">
                 ₹{estimate.minTotal.toLocaleString('en-IN')} - ₹{estimate.maxTotal.toLocaleString('en-IN')}
               </p>
 
               <div className="pt-3">
                 <Link
                   href="/pricing/calculator"
-                  className="inline-flex items-center justify-center space-x-2 w-full py-3.5 bg-[#f1b821] text-[#0b162c] text-xs uppercase tracking-widest font-bold hover:bg-[#fcd34d] rounded-full transition-all shadow-md hover:scale-105"
+                  className="glass-shine inline-flex items-center justify-center space-x-2 w-full py-3.5 bg-gradient-to-r from-[#f1b821] via-[#fcd34d] to-[#f1b821] text-[#0b162c] text-xs uppercase tracking-widest font-bold rounded-full transition-all shadow-[0_8px_25px_rgba(241,184,33,0.35)] hover:shadow-[0_12px_32px_rgba(241,184,33,0.5)] hover:scale-105"
                 >
                   <span>Detailed Calculator</span>
                   <ArrowRight className="w-3.5 h-3.5" />

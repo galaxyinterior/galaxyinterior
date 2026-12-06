@@ -80,7 +80,7 @@ export default function FurnitureShopPage() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 py-12">
           {filtered.map((prod) => (
-            <div key={prod.id} className="bg-white border border-slate-200 overflow-hidden flex flex-col justify-between group shadow-sm hover:shadow-md transition-shadow">
+            <div key={prod.id} className="glass-card glass-shine rounded-3xl overflow-hidden flex flex-col justify-between group hover:-translate-y-1">
               <div>
                 <div className="relative aspect-[4/3] w-full bg-neutral-100 overflow-hidden">
                   <Image
@@ -92,7 +92,7 @@ export default function FurnitureShopPage() {
                   />
                 </div>
                 <div className="p-4">
-                  <span className="text-[11px] uppercase tracking-wider text-[#f1b821] font-bold block">
+                  <span className="text-[11px] uppercase tracking-wider text-[#c99a2c] font-bold block">
                     {prod.category}
                   </span>
                   <h2 className="font-bold text-xl text-[#0b162c] mt-0.5 truncate">{prod.name}</h2>
@@ -106,7 +106,7 @@ export default function FurnitureShopPage() {
               <div className="p-4 pt-0">
                 <Link
                   href="/#inquire"
-                  className="block w-full py-2.5 text-center text-xs uppercase tracking-wider font-bold border border-[#0b162c] text-[#0b162c] hover:bg-[#0b162c] hover:text-[#f1b821] transition-colors"
+                  className="glass-shine block w-full py-2.5 text-center text-xs uppercase tracking-wider font-bold rounded-full border border-[#0b162c] text-[#0b162c] hover:bg-[#0b162c] hover:text-[#f1b821] transition-all"
                 >
                   Order / Enquire
                 </Link>

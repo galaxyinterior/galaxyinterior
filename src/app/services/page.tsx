@@ -63,7 +63,7 @@ export default function ServicesPage() {
             <Link
               key={srv.link}
               href={srv.link}
-              className="group block bg-white border border-slate-200 hover:border-[#f1b821] transition-all overflow-hidden"
+              className="glass-card glass-shine group block rounded-2xl overflow-hidden hover:-translate-y-1"
             >
               <div className="relative aspect-[4/3] w-full overflow-hidden bg-neutral-200">
                 <Image
@@ -76,14 +76,14 @@ export default function ServicesPage() {
               </div>
               <div className="p-6 flex items-center justify-between">
                 <div>
-                  <h2 className="font-bold text-2xl text-[#0b162c] group-hover:text-[#f1b821] transition-colors">
+                  <h2 className="font-bold text-2xl text-[#0b162c] group-hover:text-[#c99a2c] transition-colors">
                     {srv.title}
                   </h2>
                   <span className="text-xs text-[#5c677d] block mt-1">
                     {srv.category}
                   </span>
                 </div>
-                <div className="w-8 h-8 border border-slate-200 flex items-center justify-center text-[#0b162c] group-hover:bg-[#0b162c] group-hover:text-[#f1b821] transition-colors">
+                <div className="w-9 h-9 border border-slate-200 rounded-full flex items-center justify-center text-[#0b162c] group-hover:bg-[#0b162c] group-hover:text-[#f1b821] transition-colors">
                   <ArrowUpRight className="w-4 h-4" />
                 </div>
               </div>

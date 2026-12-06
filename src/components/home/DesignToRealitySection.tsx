@@ -44,8 +44,9 @@ export default function DesignToRealitySection() {
   const active = COMPARISON_PAIRS.find(p => p.id === selectedId) || COMPARISON_PAIRS[0];
 
   return (
-    <section className="py-20 md:py-28 bg-[#0b162c] text-white">
-      <div className="max-w-[1400px] mx-auto px-6 md:px-10">
+    <section className="relative py-20 md:py-28 bg-gradient-to-br from-[#0b162c] via-[#101e3b] to-[#081021] text-white overflow-hidden">
+      <div className="absolute -top-28 left-1/4 w-[420px] h-[420px] bg-[#f1b821]/10 rounded-full blur-[130px] pointer-events-none" />
+      <div className="relative z-10 max-w-[1400px] mx-auto px-6 md:px-10">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
           <div>
             <span className="text-xs uppercase tracking-widest text-[#f1b821] font-bold block mb-2">
@@ -57,15 +58,15 @@ export default function DesignToRealitySection() {
           </div>
 
           {/* Pair selector */}
-          <div className="flex items-center space-x-2">
+          <div className="flex items-center flex-wrap gap-2">
             {COMPARISON_PAIRS.map(pair => (
               <button
                 key={pair.id}
                 onClick={() => setSelectedId(pair.id)}
-                className={`px-4 py-2 text-xs uppercase tracking-wider font-bold rounded-full border transition-all ${
+                className={`glass-shine px-4 py-2 text-xs uppercase tracking-wider font-bold rounded-full border transition-all ${
                   selectedId === pair.id
-                    ? 'bg-[#f1b821] text-[#0b162c] border-[#f1b821] shadow-sm'
-                    : 'bg-white/5 text-white/70 border-white/20 hover:border-[#f1b821] hover:text-white'
+                    ? 'bg-gradient-to-r from-[#f1b821] to-[#fcd34d] text-[#0b162c] border-[#f1b821] shadow-[0_0_20px_rgba(241,184,33,0.35)]'
+                    : 'glass-pill text-white/80 hover:border-[#f1b821] hover:text-white'
                 }`}
               >
                 {pair.title}
@@ -75,7 +76,7 @@ export default function DesignToRealitySection() {
         </div>
 
         {/* Interactive Comparison Slider */}
-        <div className="relative aspect-[16/9] md:aspect-[21/9] w-full max-h-[620px] overflow-hidden select-none border border-white/10 bg-neutral-900 shadow-2xl">
+        <div className="relative aspect-[16/9] md:aspect-[21/9] w-full max-h-[620px] overflow-hidden select-none rounded-3xl border border-white/20 bg-neutral-900 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.6)]">
           {/* Completed Project Image (Base) */}
           <Image
             src={active.realImg}
