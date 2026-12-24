@@ -119,7 +119,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             <span>All Projects</span>
           </Link>
           <span className="text-xs uppercase tracking-widest text-[#f1b821] font-bold mb-2 block">
-            {project.categoryLabel}
+            {project.isConceptDesign ? `Concept Design${project.fileNo ? ` • ${project.fileNo}` : ''}` : project.categoryLabel}
           </span>
           <h1 className="text-4xl sm:text-6xl font-bold text-white">
             {project.title}
