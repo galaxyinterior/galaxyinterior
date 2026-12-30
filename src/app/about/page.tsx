@@ -1,7 +1,7 @@
 import Image from 'next/image';
 
 const TEAM = [
-  { name: 'Afzal Ansari', role: 'Founder & Managing Director', img: '/ceo.png' },
+  { name: 'Shivashish Ranjan', role: 'Founder & Managing Director', img: '/ceo.png' },
   { name: 'Ar. Saurav Sinha', role: 'Principal Architect', img: '/generated/fur_office_chair_1776429602527.png' },
   { name: 'Er. R. K. Verma', role: 'Chief Structural Engineer', img: '/generated/furniture_office_chair.png' },
 ];
