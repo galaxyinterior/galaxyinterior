@@ -90,10 +90,23 @@ export function Footer() {
 
           {/* Locations */}
           <div className="lg:col-span-2 space-y-3">
-            <span className="text-xs uppercase tracking-wider text-[#f1b821] font-semibold block">Hubs</span>
-            <p className="text-xs text-white/70 leading-relaxed">
-              Ranchi • Patna • Kolkata • Bhagalpur • Deoghar • Godda • Hazaribagh
-            </p>
+            <span className="text-xs uppercase tracking-wider text-[#f1b821] font-semibold block">Jharkhand &amp; Bihar</span>
+            <ul className="space-y-1.5 text-xs text-white/75">
+              <li><Link href="/interior-designer-in-jharkhand" className="hover:text-[#f1b821] transition-colors">Interior Designer Jharkhand</Link></li>
+              <li><Link href="/interior-designer-in-bihar" className="hover:text-[#f1b821] transition-colors">Interior Designer Bihar</Link></li>
+              <li><Link href="/construction-company-in-jharkhand" className="hover:text-[#f1b821] transition-colors">Construction Jharkhand</Link></li>
+              <li><Link href="/construction-company-in-bihar" className="hover:text-[#f1b821] transition-colors">Construction Bihar</Link></li>
+              <li><Link href="/turnkey-projects-in-jharkhand" className="hover:text-[#f1b821] transition-colors">Turnkey Jharkhand</Link></li>
+              <li><Link href="/turnkey-projects-in-bihar" className="hover:text-[#f1b821] transition-colors">Turnkey Bihar</Link></li>
+              <li className="pt-1 text-white/60">
+                <Link href="/locations/ranchi" className="hover:text-[#f1b821]">Ranchi</Link> •{' '}
+                <Link href="/locations/godda" className="hover:text-[#f1b821]">Godda</Link> •{' '}
+                <Link href="/locations/patna" className="hover:text-[#f1b821]">Patna</Link> •{' '}
+                <Link href="/locations/bhagalpur" className="hover:text-[#f1b821]">Bhagalpur</Link> •{' '}
+                <Link href="/locations/deoghar" className="hover:text-[#f1b821]">Deoghar</Link> •{' '}
+                <Link href="/locations/banka" className="hover:text-[#f1b821]">Banka</Link>
+              </li>
+            </ul>
           </div>
         </div>
 

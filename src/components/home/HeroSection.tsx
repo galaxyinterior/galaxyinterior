@@ -76,7 +76,7 @@ export default function HeroSection() {
         >
           <Image
             src={slide.imageUrl}
-            alt="Galaxy Interior Architecture"
+            alt="Interior Designers and Construction Company in Jharkhand and Bihar — Galaxy Interior"
             fill
             priority={idx === 0}
             sizes="100vw"
@@ -89,9 +89,9 @@ export default function HeroSection() {
 
       {/* Hero Content */}
       <div className="relative z-20 h-full max-w-[1400px] mx-auto px-6 md:px-10 flex flex-col justify-end pb-16 md:pb-24">
-        <div className="max-w-2xl space-y-6">
-          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-[1.08] tracking-tight drop-shadow-[0_4px_24px_rgba(0,0,0,0.45)]">
-            Spaces You&apos;ll Love Living In.
+        <div className="max-w-3xl space-y-6">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-[1.1] tracking-tight drop-shadow-[0_4px_24px_rgba(0,0,0,0.45)]">
+            Premium Interior Design, Architecture &amp; Turnkey Construction in Jharkhand &amp; Bihar
           </h1>
 
           <div className="flex flex-wrap items-center gap-4 pt-2">

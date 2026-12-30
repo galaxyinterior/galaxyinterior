@@ -100,5 +100,26 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly',
       priority: 0.8,
     },
+    ...[
+      '/interior-designer-in-jharkhand',
+      '/interior-designer-in-bihar',
+      '/construction-company-in-jharkhand',
+      '/construction-company-in-bihar',
+      '/turnkey-projects-in-jharkhand',
+      '/turnkey-projects-in-bihar',
+      '/locations/ranchi',
+      '/locations/godda',
+      '/locations/bhagalpur',
+      '/locations/patna',
+      '/locations/deoghar',
+      '/locations/banka',
+      '/locations/dumka',
+      '/locations/hazaribagh',
+    ].map((path) => ({
+      url: `${baseUrl}${path}`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly' as const,
+      priority: 0.9,
+    })),
   ];
 }

@@ -11,18 +11,27 @@ const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'sw
 
 export const metadata: Metadata = {
   title: {
-    template: '%s | Galaxy Interior India',
-    default: 'Galaxy Interior India | Architecture Studio, Luxury Interiors & Turnkey Construction',
+    template: '%s | Galaxy Interior',
+    default: 'Interior Designers & Construction Company in Jharkhand and Bihar | Galaxy Interior',
   },
-  description: 'Full-service architectural planning, 2D Vastu floor plans, 4K 3D photorealistic visualization, luxury residential interiors, and turnkey civil construction across Jharkhand, Bihar, and West Bengal.',
+  description: 'Galaxy Interior provides customised home interiors, modular kitchens, architectural planning and turnkey construction services across Jharkhand and Bihar. Explore our projects and book a consultation.',
   keywords: [
-    'Galaxy Interior India',
-    'Architectural Studio Ranchi',
-    'Turnkey Civil Construction Bihar',
-    'Luxury Residential Interiors Kolkata',
-    'Vastu Floor Plans Bhagalpur',
-    'Modular Kitchen Factory Joinery',
-    'Itemised Master BOQ'
+    'Best Interior Designer in Jharkhand',
+    'Top Interior Design Company in Jharkhand',
+    'Luxury Interior Designer in Jharkhand',
+    'Construction Company in Jharkhand',
+    'House Construction in Jharkhand',
+    'Turnkey Interior Company in Jharkhand',
+    'Modular Kitchen in Jharkhand',
+    '3D Elevation Designer in Jharkhand',
+    'Best Interior Designer in Bihar',
+    'Top Interior Design Company in Bihar',
+    'Luxury Home Interior in Bihar',
+    'Construction Company in Bihar',
+    'Turnkey Construction in Bihar',
+    'Modular Kitchen in Bihar',
+    'House Plan Designer in Bihar',
+    'Commercial Interior Designer in Bihar',
   ],
   authors: [{ name: 'Galaxy Interior India' }],
   creator: 'Galaxy Interior India',
@@ -31,8 +40,8 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_IN',
     url: 'https://galaxyinteriorindia.com',
-    title: 'Galaxy Interior India | Homes Designed Around You',
-    description: 'Premier architecture studio, bespoke interior design, and turnkey construction firm with zero-escalation contract BOQs.',
+    title: 'Interior Designers & Construction Company in Jharkhand and Bihar | Galaxy Interior',
+    description: 'Galaxy Interior provides customised home interiors, modular kitchens, architectural planning and turnkey construction services across Jharkhand and Bihar. Explore our projects and book a consultation.',
     siteName: 'Galaxy Interior India',
     images: [
       {

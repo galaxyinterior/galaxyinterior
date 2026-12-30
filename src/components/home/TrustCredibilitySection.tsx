@@ -30,13 +30,26 @@ const METRICS = [
   { value: '10 Yr', label: 'Warranty' },
 ];
 
+const COMMITMENTS = [
+  'Transparent BOQ',
+  'Written Work Order',
+  '3D Design Before Execution',
+  'Material Brand Specification',
+  'Weekly Site Progress Report',
+  'Dedicated Project Coordinator',
+  'Written Warranty',
+  'Stage-wise Payment',
+  'Committed Handover Schedule',
+  'After-Sales Service',
+];
+
 export default function TrustCredibilitySection() {
   return (
     <section className="relative py-20 md:py-28 bg-gradient-to-b from-white via-[#f8fafc] to-white border-t border-slate-200/80 overflow-hidden">
       <div className="absolute -bottom-24 left-1/3 w-96 h-96 bg-[#f1b821]/10 rounded-full blur-[120px] pointer-events-none" />
       <div className="relative z-10 max-w-[1400px] mx-auto px-6 md:px-10">
         {/* Verified Metrics */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 pb-16 border-b border-slate-200/80">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 pb-12 border-b border-slate-200/80">
           {METRICS.map((metric) => (
             <div key={metric.label} className="glass-card glass-shine rounded-2xl p-6 text-center hover:-translate-y-1">
               <span className="block font-bold text-4xl sm:text-5xl md:text-6xl text-[#0b162c]">
@@ -47,6 +60,25 @@ export default function TrustCredibilitySection() {
               </span>
             </div>
           ))}
+        </div>
+
+        {/* Galaxy Interior Commitments */}
+        <div className="py-12 border-b border-slate-200/80">
+          <div className="text-center mb-6">
+            <span className="text-xs uppercase tracking-widest text-[#c99a2c] font-bold block">
+              Our Execution Standards
+            </span>
+          </div>
+          <div className="flex flex-wrap justify-center gap-3">
+            {COMMITMENTS.map((item) => (
+              <span
+                key={item}
+                className="glass-card glass-shine px-4 py-2 rounded-full text-xs font-semibold text-[#0b162c]"
+              >
+                ✓ {item}
+              </span>
+            ))}
+          </div>
         </div>
 
         {/* Customer Review Excerpts */}
